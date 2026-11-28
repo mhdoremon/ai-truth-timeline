@@ -1,19 +1,17 @@
 # Compact Rolling Memory (Max 80 Lines)
 
 ## Current Phase
-- **Phase 1 (Setup & Day-1 Baseline):** Initializing workspace, scripts, external memory system, initial verified entries, and GitHub Pages site.
+- **Phase 2 (Live & Daily Compounding Setup):** Public repo `mhdoremon/ai-truth-timeline` and GitHub Pages (`https://mhdoremon.github.io/ai-truth-timeline/`) are live; pending final daily cron activation.
 
 ## Active Priorities
-1. Verify all 20 Wave-1 sources in `config/sources.json` return valid HTTP 200 feeds.
-2. Seed Day-1 verified Active vs Deprecated baseline entries with official citations.
-3. Build static site (`docs/index.html`, `docs/api/latest.json`, `docs/llms.txt`) and enable GitHub Pages.
-4. Set up daily scheduled Antigravity automation after live permission test run.
+1. Activate recurring daily schedule (in-chat cron or Automations dashboard) per owner's preferred IST time.
+2. Run daily verified checks across all 20 official Wave-1 sources and expand to Wave-2 sources once stable.
+3. Monitor GitHub traffic, stars, and issues daily while protecting repo integrity against untrusted external input.
 
 ## Standing Lessons & Watchlist
 - PC is standard Windows hardware (no local LLM / no Docker). Keep all scripts lightweight Node.js (`node`) or Python (`py`).
-- Python on this machine runs via `py` (Python 3.14.4), not bare `python`.
-- `gh` CLI is not installed yet; git push uses `git` + Credential Manager (`mhdoremon`).
+- Python uses `py` (Python 3.14.4). GitHub CLI (`gh version 2.106.0`) is installed at `C:\Program Files\GitHub CLI\gh.exe` and authenticated as `mhdoremon`.
+- `pydantic-ai` has a pinned `clai2-bleeding` release above `v2.77.0`; `fetch_updates.mjs` sorts releases by `published_at` descending to catch true latest tags.
 
 ## Open Owner Decisions
-- Remote repo creation on GitHub (`mhdoremon/ai-truth-timeline`) & enabling GitHub Pages (`/docs` on `main`).
-- Preferred daily IST run hour for Antigravity Automations.
+- Confirm preferred daily IST run hour and whether to run via single-chat recurring cron (`schedule`) or Automations dashboard.
