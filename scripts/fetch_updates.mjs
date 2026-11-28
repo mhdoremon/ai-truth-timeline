@@ -1,7 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 
+const execFileAsync = promisify(execFile);
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SOURCES_PATH = path.join(ROOT, "config", "sources.json");
 const STATE_PATH = path.join(ROOT, ".agent", "STATE.json");
@@ -9,6 +12,7 @@ const OUT_DIR = path.join(ROOT, "data", "raw_cache");
 const OUT_PATH = path.join(OUT_DIR, "latest_fetch.json");
 
 const USER_AGENT = "ai-truth-timeline-bot/1.0 (https://github.com/mhdoremon)";
+const GH_FALLBACK_BIN = "C:\\Program Files\\GitHub CLI\\gh.exe";
 
 function sha256(text) {
   return crypto.createHash("sha256").update(text).digest("hex").slice(0, 16);
@@ -40,23 +44,46 @@ async function fetchWithTimeout(url, headers = {}, timeoutMs = 15000) {
   }
 }
 
-async function checkGithubRepo(source, prevState) {
-  const apiUrl = `https://api.github.com/repos/${source.repo}/releases?per_page=3`;
+function resolveGhBinary() {
+  return fs.existsSync(GH_FALLBACK_BIN) ? GH_FALLBACK_BIN : "gh";
+}
+
+async function fetchGithubJson(endpointPath) {
+  if (!process.env.GITHUB_TOKEN) {
+    try {
+      const { stdout } = await execFileAsync(
+        resolveGhBinary(),
+        ["api", endpointPath],
+        { timeout: 15000, maxBuffer: 5 * 1024 * 1024 }
+      );
+      return { ok: true, status: 200, data: JSON.parse(stdout) };
+    } catch {
+      // Fall back to direct HTTPS fetch if gh CLI is unavailable or unauthenticated.
+    }
+  }
   const headers = { Accept: "application/vnd.github+json" };
   if (process.env.GITHUB_TOKEN) {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
-  const res = await fetchWithTimeout(apiUrl, headers);
+  const res = await fetchWithTimeout(`https://api.github.com${endpointPath}`, headers);
+  if (!res.ok) {
+    return { ok: false, status: res.status, error: res.error || res.text?.slice(0, 200) };
+  }
+  return { ok: true, status: res.status, data: JSON.parse(res.text) };
+}
+
+async function checkGithubRepo(source, prevState) {
+  const res = await fetchGithubJson(`/repos/${source.repo}/releases?per_page=3`);
   if (!res.ok) {
     return {
       id: source.id,
       name: source.name,
       status: "error",
       http_status: res.status,
-      error: res.error || res.text?.slice(0, 200),
+      error: res.error,
     };
   }
-  const releases = JSON.parse(res.text);
+  const releases = res.data;
   if (!Array.isArray(releases) || releases.length === 0) {
     return { id: source.id, name: source.name, status: "empty_releases" };
   }
@@ -116,24 +143,14 @@ async function checkWebOrRss(source, prevState) {
 }
 
 async function checkOwnRepoHealth(ownerRepo) {
-  const headers = { Accept: "application/vnd.github+json" };
-  if (process.env.GITHUB_TOKEN) {
-    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  }
-  const repoRes = await fetchWithTimeout(
-    `https://api.github.com/repos/${ownerRepo}`,
-    headers
-  );
+  const repoRes = await fetchGithubJson(`/repos/${ownerRepo}`);
   if (!repoRes.ok) {
     return { exists: false, http_status: repoRes.status };
   }
-  const repo = JSON.parse(repoRes.text);
-  const issuesRes = await fetchWithTimeout(
-    `https://api.github.com/repos/${ownerRepo}/issues?state=open&per_page=10`,
-    headers
-  );
+  const repo = repoRes.data;
+  const issuesRes = await fetchGithubJson(`/repos/${ownerRepo}/issues?state=open&per_page=10`);
   const issues = issuesRes.ok
-    ? JSON.parse(issuesRes.text)
+    ? issuesRes.data
         .filter((i) => !i.pull_request)
         .map((i) => ({
           number: i.number,
@@ -163,13 +180,18 @@ async function main() {
     : { sources_state: {} };
 
   const results = [];
-  for (const src of sourcesCfg.sources) {
-    const prev = state.sources_state?.[src.id];
-    if (src.type === "github_releases") {
-      results.push(await checkGithubRepo(src, prev));
-    } else {
-      results.push(await checkWebOrRss(src, prev));
-    }
+  const batchSize = 5;
+  for (let i = 0; i < sourcesCfg.sources.length; i += batchSize) {
+    const batch = sourcesCfg.sources.slice(i, i + batchSize);
+    const batchResults = await Promise.all(
+      batch.map((src) => {
+        const prev = state.sources_state?.[src.id];
+        return src.type === "github_releases"
+          ? checkGithubRepo(src, prev)
+          : checkWebOrRss(src, prev);
+      })
+    );
+    results.push(...batchResults);
   }
 
   const repoSlug = `${state.owner || "mhdoremon"}/${state.project || "ai-truth-timeline"}`;
