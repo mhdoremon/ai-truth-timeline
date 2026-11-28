@@ -115,6 +115,47 @@ async function checkWebOrRss(source, prevState) {
   };
 }
 
+async function checkOwnRepoHealth(ownerRepo) {
+  const headers = { Accept: "application/vnd.github+json" };
+  if (process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+  const repoRes = await fetchWithTimeout(
+    `https://api.github.com/repos/${ownerRepo}`,
+    headers
+  );
+  if (!repoRes.ok) {
+    return { exists: false, http_status: repoRes.status };
+  }
+  const repo = JSON.parse(repoRes.text);
+  const issuesRes = await fetchWithTimeout(
+    `https://api.github.com/repos/${ownerRepo}/issues?state=open&per_page=10`,
+    headers
+  );
+  const issues = issuesRes.ok
+    ? JSON.parse(issuesRes.text)
+        .filter((i) => !i.pull_request)
+        .map((i) => ({
+          number: i.number,
+          author: i.user?.login || "unknown",
+          created_at: i.created_at,
+          url: i.html_url,
+          untrusted_title: String(i.title || "").slice(0, 160),
+          untrusted_body_excerpt: String(i.body || "").slice(0, 600),
+        }))
+    : [];
+
+  return {
+    exists: true,
+    stars: repo.stargazers_count ?? 0,
+    forks: repo.forks_count ?? 0,
+    open_issues_count: repo.open_issues_count ?? 0,
+    topics: Array.isArray(repo.topics) ? repo.topics : [],
+    has_pages: Boolean(repo.has_pages),
+    recent_open_issues: issues,
+  };
+}
+
 async function main() {
   const sourcesCfg = JSON.parse(fs.readFileSync(SOURCES_PATH, "utf8"));
   const state = fs.existsSync(STATE_PATH)
@@ -131,18 +172,22 @@ async function main() {
     }
   }
 
+  const repoSlug = `${state.owner || "mhdoremon"}/${state.project || "ai-truth-timeline"}`;
+  const engagement = await checkOwnRepoHealth(repoSlug);
+
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const payload = {
     fetched_at: new Date().toISOString(),
     total_sources: results.length,
     updated_count: results.filter((r) => r.status === "updated").length,
     error_count: results.filter((r) => r.status === "error").length,
+    own_repo_health: engagement,
     results,
   };
   fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2), "utf8");
 
   console.log(
-    `Fetched ${payload.total_sources} sources | updated=${payload.updated_count} | errors=${payload.error_count}`
+    `Fetched ${payload.total_sources} sources | updated=${payload.updated_count} | errors=${payload.error_count} | repo_live=${engagement.exists}`
   );
   for (const r of results) {
     console.log(
