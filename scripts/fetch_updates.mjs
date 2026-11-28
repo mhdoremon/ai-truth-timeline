@@ -143,12 +143,17 @@ async function checkWebOrRss(source, prevState) {
 }
 
 async function checkOwnRepoHealth(ownerRepo) {
-  const repoRes = await fetchGithubJson(`/repos/${ownerRepo}`);
+  const [repoRes, issuesRes, viewsRes, clonesRes, referrersRes] = await Promise.all([
+    fetchGithubJson(`/repos/${ownerRepo}`),
+    fetchGithubJson(`/repos/${ownerRepo}/issues?state=open&per_page=10`),
+    fetchGithubJson(`/repos/${ownerRepo}/traffic/views`),
+    fetchGithubJson(`/repos/${ownerRepo}/traffic/clones`),
+    fetchGithubJson(`/repos/${ownerRepo}/traffic/popular/referrers`),
+  ]);
   if (!repoRes.ok) {
     return { exists: false, http_status: repoRes.status };
   }
   const repo = repoRes.data;
-  const issuesRes = await fetchGithubJson(`/repos/${ownerRepo}/issues?state=open&per_page=10`);
   const issues = issuesRes.ok
     ? issuesRes.data
         .filter((i) => !i.pull_request)
@@ -169,6 +174,17 @@ async function checkOwnRepoHealth(ownerRepo) {
     open_issues_count: repo.open_issues_count ?? 0,
     topics: Array.isArray(repo.topics) ? repo.topics : [],
     has_pages: Boolean(repo.has_pages),
+    views_14d: viewsRes.ok ? (viewsRes.data.count ?? 0) : null,
+    unique_visitors_14d: viewsRes.ok ? (viewsRes.data.uniques ?? 0) : null,
+    clones_14d: clonesRes.ok ? (clonesRes.data.count ?? 0) : null,
+    unique_cloners_14d: clonesRes.ok ? (clonesRes.data.uniques ?? 0) : null,
+    top_referrers: referrersRes.ok && Array.isArray(referrersRes.data)
+      ? referrersRes.data.slice(0, 5).map((r) => ({
+          referrer: r.referrer,
+          count: r.count,
+          uniques: r.uniques,
+        }))
+      : [],
     recent_open_issues: issues,
   };
 }
