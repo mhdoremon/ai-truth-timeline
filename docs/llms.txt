@@ -1,0 +1,14 @@
+# AI Truth Timeline
+
+> Date-wise, primary-source-verified Active vs Deprecated truth database for AI APIs, SDKs, agent frameworks, and AI coding tools.
+
+## Machine-Readable Endpoints
+- Latest full verified timeline (JSON): ./api/latest.json
+- Per-tool Active vs Deprecated map (JSON): ./api/active_truth.json
+
+## Provenance Policy
+- Every record cites an official GitHub release, vendor changelog, or official documentation URL.
+- Entries carry `valid_from`, `status` (`active` | `deprecated` | `removed`), and `replaced_by` to prevent version drift.
+
+## Currently Indexed Tools (8 tools, 12 verified records)
+GitHub Copilot, PydanticAI, OpenAI Python SDK, Anthropic Python SDK, OpenAI Agents SDK, Google GenAI Python SDK, vLLM, MCP Python SDK

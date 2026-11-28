@@ -1,0 +1,154 @@
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const SOURCES_PATH = path.join(ROOT, "config", "sources.json");
+const STATE_PATH = path.join(ROOT, ".agent", "STATE.json");
+const OUT_DIR = path.join(ROOT, "data", "raw_cache");
+const OUT_PATH = path.join(OUT_DIR, "latest_fetch.json");
+
+const USER_AGENT = "ai-truth-timeline-bot/1.0 (https://github.com/mhdoremon)";
+
+function sha256(text) {
+  return crypto.createHash("sha256").update(text).digest("hex").slice(0, 16);
+}
+
+function stripHtml(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function fetchWithTimeout(url, headers = {}, timeoutMs = 15000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      headers: { "User-Agent": USER_AGENT, ...headers },
+      signal: controller.signal,
+    });
+    const text = await res.text();
+    return { ok: res.ok, status: res.status, text };
+  } catch (err) {
+    return { ok: false, status: 0, error: String(err) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function checkGithubRepo(source, prevState) {
+  const apiUrl = `https://api.github.com/repos/${source.repo}/releases?per_page=3`;
+  const headers = { Accept: "application/vnd.github+json" };
+  if (process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+  const res = await fetchWithTimeout(apiUrl, headers);
+  if (!res.ok) {
+    return {
+      id: source.id,
+      name: source.name,
+      status: "error",
+      http_status: res.status,
+      error: res.error || res.text?.slice(0, 200),
+    };
+  }
+  const releases = JSON.parse(res.text);
+  if (!Array.isArray(releases) || releases.length === 0) {
+    return { id: source.id, name: source.name, status: "empty_releases" };
+  }
+  const sortedReleases = [...releases].sort((a, b) =>
+    String(b.published_at || "").localeCompare(String(a.published_at || ""))
+  );
+  const latest = sortedReleases[0];
+  const latestTag = latest.tag_name || latest.name || "";
+  const prevTag = prevState?.latest_tag || null;
+  const changed = latestTag !== prevTag;
+
+  return {
+    id: source.id,
+    name: source.name,
+    category: source.category,
+    type: source.type,
+    status: changed ? "updated" : "unchanged",
+    latest_tag: latestTag,
+    published_at: latest.published_at || null,
+    url: latest.html_url || source.docs_url,
+    docs_url: source.docs_url,
+    releases: sortedReleases.map((r) => ({
+      tag: r.tag_name,
+      name: r.name,
+      published_at: r.published_at,
+      url: r.html_url,
+      body_excerpt: (r.body || "").slice(0, 2500),
+    })),
+  };
+}
+
+async function checkWebOrRss(source, prevState) {
+  const res = await fetchWithTimeout(source.url);
+  if (!res.ok) {
+    return {
+      id: source.id,
+      name: source.name,
+      status: "error",
+      http_status: res.status,
+      error: res.error || "Fetch failed",
+    };
+  }
+  const cleaned = stripHtml(res.text);
+  const contentHash = sha256(cleaned.slice(0, 12000));
+  const changed = contentHash !== (prevState?.content_hash || null);
+  return {
+    id: source.id,
+    name: source.name,
+    category: source.category,
+    type: source.type,
+    status: changed ? "updated" : "unchanged",
+    content_hash: contentHash,
+    url: source.url,
+    docs_url: source.docs_url,
+    text_excerpt: cleaned.slice(0, 3500),
+  };
+}
+
+async function main() {
+  const sourcesCfg = JSON.parse(fs.readFileSync(SOURCES_PATH, "utf8"));
+  const state = fs.existsSync(STATE_PATH)
+    ? JSON.parse(fs.readFileSync(STATE_PATH, "utf8"))
+    : { sources_state: {} };
+
+  const results = [];
+  for (const src of sourcesCfg.sources) {
+    const prev = state.sources_state?.[src.id];
+    if (src.type === "github_releases") {
+      results.push(await checkGithubRepo(src, prev));
+    } else {
+      results.push(await checkWebOrRss(src, prev));
+    }
+  }
+
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  const payload = {
+    fetched_at: new Date().toISOString(),
+    total_sources: results.length,
+    updated_count: results.filter((r) => r.status === "updated").length,
+    error_count: results.filter((r) => r.status === "error").length,
+    results,
+  };
+  fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2), "utf8");
+
+  console.log(
+    `Fetched ${payload.total_sources} sources | updated=${payload.updated_count} | errors=${payload.error_count}`
+  );
+  for (const r of results) {
+    console.log(
+      ` - [${r.status.toUpperCase()}] ${r.id}: ${r.latest_tag || r.content_hash || r.error || ""}`
+    );
+  }
+}
+
+main();

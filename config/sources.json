@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "openai-python",
+      "name": "OpenAI Python SDK",
+      "category": "LLM API & SDK",
+      "type": "github_releases",
+      "repo": "openai/openai-python",
+      "docs_url": "https://platform.openai.com/docs/changelog"
+    },
+    {
+      "id": "google-genai-python",
+      "name": "Google GenAI Python SDK",
+      "category": "LLM API & SDK",
+      "type": "github_releases",
+      "repo": "googleapis/python-genai",
+      "docs_url": "https://ai.google.dev/gemini-api/docs/changelog"
+    },
+    {
+      "id": "anthropic-sdk-python",
+      "name": "Anthropic Python SDK",
+      "category": "LLM API & SDK",
+      "type": "github_releases",
+      "repo": "anthropics/anthropic-sdk-python",
+      "docs_url": "https://docs.anthropic.com/en/release-notes/api"
+    },
+    {
+      "id": "openai-agents-python",
+      "name": "OpenAI Agents SDK",
+      "category": "Agent Framework",
+      "type": "github_releases",
+      "repo": "openai/openai-agents-python",
+      "docs_url": "https://openai.github.io/openai-agents-python/"
+    },
+    {
+      "id": "mcp-spec",
+      "name": "Model Context Protocol Spec",
+      "category": "Agent Protocol",
+      "type": "github_releases",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "docs_url": "https://modelcontextprotocol.io/specification"
+    },
+    {
+      "id": "mcp-python-sdk",
+      "name": "MCP Python SDK",
+      "category": "Agent Protocol",
+      "type": "github_releases",
+      "repo": "modelcontextprotocol/python-sdk",
+      "docs_url": "https://github.com/modelcontextprotocol/python-sdk"
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "category": "Agent Framework",
+      "type": "github_releases",
+      "repo": "langchain-ai/langgraph",
+      "docs_url": "https://langchain-ai.github.io/langgraph/"
+    },
+    {
+      "id": "crewai",
+      "name": "CrewAI",
+      "category": "Agent Framework",
+      "type": "github_releases",
+      "repo": "crewAIInc/crewAI",
+      "docs_url": "https://docs.crewai.com/"
+    },
+    {
+      "id": "pydantic-ai",
+      "name": "PydanticAI",
+      "category": "Agent Framework",
+      "type": "github_releases",
+      "repo": "pydantic/pydantic-ai",
+      "docs_url": "https://ai.pydantic.dev/"
+    },
+    {
+      "id": "vercel-ai-sdk",
+      "name": "Vercel AI SDK",
+      "category": "Agent Framework",
+      "type": "github_releases",
+      "repo": "vercel/ai",
+      "docs_url": "https://ai-sdk.dev/docs/introduction"
+    },
+    {
+      "id": "llamaindex",
+      "name": "LlamaIndex",
+      "category": "Agent Framework",
+      "type": "github_releases",
+      "repo": "run-llama/llama_index",
+      "docs_url": "https://docs.llamaindex.ai/"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code CLI",
+      "category": "AI Coding Tool",
+      "type": "github_releases",
+      "repo": "anthropics/claude-code",
+      "docs_url": "https://code.claude.com/docs"
+    },
+    {
+      "id": "openai-codex-cli",
+      "name": "OpenAI Codex CLI",
+      "category": "AI Coding Tool",
+      "type": "github_releases",
+      "repo": "openai/codex",
+      "docs_url": "https://github.com/openai/codex"
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "category": "AI Coding Tool",
+      "type": "github_releases",
+      "repo": "google-gemini/gemini-cli",
+      "docs_url": "https://github.com/google-gemini/gemini-cli"
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "category": "AI Coding Tool",
+      "type": "github_releases",
+      "repo": "Aider-AI/aider",
+      "docs_url": "https://aider.chat/HISTORY.html"
+    },
+    {
+      "id": "transformers",
+      "name": "Hugging Face Transformers",
+      "category": "AI Infra & Open Weights",
+      "type": "github_releases",
+      "repo": "huggingface/transformers",
+      "docs_url": "https://huggingface.co/docs/transformers"
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "category": "AI Infra & Open Weights",
+      "type": "github_releases",
+      "repo": "ollama/ollama",
+      "docs_url": "https://ollama.com/"
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "category": "AI Infra & Open Weights",
+      "type": "github_releases",
+      "repo": "vllm-project/vllm",
+      "docs_url": "https://docs.vllm.ai/"
+    },
+    {
+      "id": "cursor-changelog",
+      "name": "Cursor IDE",
+      "category": "AI Coding Tool",
+      "type": "web_changelog",
+      "url": "https://cursor.com/changelog",
+      "docs_url": "https://cursor.com/changelog"
+    },
+    {
+      "id": "github-copilot-changelog",
+      "name": "GitHub Copilot",
+      "category": "AI Coding Tool",
+      "type": "rss_or_web",
+      "url": "https://github.blog/changelog/label/copilot/feed/",
+      "docs_url": "https://github.blog/changelog/label/copilot/"
+    }
+  ]
+}

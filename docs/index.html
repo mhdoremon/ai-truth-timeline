@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Truth Timeline | Verified Active vs Deprecated AI Changes</title>
+  <meta name="description" content="Date-wise, official-source-verified Active vs Deprecated truth timeline for AI APIs, SDKs, agent frameworks, and AI coding tools.">
+  <style>
+    @layer reset, base, theme, components;
+
+    @layer theme {
+      :root {
+        --bg-light: #f8fafc;
+        --bg-dark: #0b1120;
+        --surface-light: #ffffff;
+        --surface-dark: #111827;
+        --surface-alt-light: #f1f5f9;
+        --surface-alt-dark: #1e293b;
+        --text-light: #0f172a;
+        --text-dark: #f1f5f9;
+        --muted-light: #475569;
+        --muted-dark: #94a3b8;
+        --border-light: #cbd5e1;
+        --border-dark: #334155;
+        --accent-light: #1d4ed8;
+        --accent-dark: #60a5fa;
+        --ok-bg-light: #dcfce7;
+        --ok-bg-dark: #14532d;
+        --ok-fg-light: #166534;
+        --ok-fg-dark: #bbf7d0;
+        --warn-bg-light: #fef3c7;
+        --warn-bg-dark: #78350f;
+        --warn-fg-light: #92400e;
+        --warn-fg-dark: #fde68a;
+        --err-bg-light: #fee2e2;
+        --err-bg-dark: #7f1d1d;
+        --err-fg-light: #991b1b;
+        --err-fg-dark: #fecaca;
+
+        --bg: var(--bg-light);
+        --surface: var(--surface-light);
+        --surface-alt: var(--surface-alt-light);
+        --text: var(--text-light);
+        --muted: var(--muted-light);
+        --border: var(--border-light);
+        --accent: var(--accent-light);
+        --ok-bg: var(--ok-bg-light);
+        --ok-fg: var(--ok-fg-light);
+        --warn-bg: var(--warn-bg-light);
+        --warn-fg: var(--warn-fg-light);
+        --err-bg: var(--err-bg-light);
+        --err-fg: var(--err-fg-light);
+
+        color-scheme: light dark;
+        accent-color: var(--accent);
+        scrollbar-color: var(--muted) var(--surface-alt);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: var(--bg-dark);
+          --surface: var(--surface-dark);
+          --surface-alt: var(--surface-alt-dark);
+          --text: var(--text-dark);
+          --muted: var(--muted-dark);
+          --border: var(--border-dark);
+          --accent: var(--accent-dark);
+          --ok-bg: var(--ok-bg-dark);
+          --ok-fg: var(--ok-fg-dark);
+          --warn-bg: var(--warn-bg-dark);
+          --warn-fg: var(--warn-fg-dark);
+          --err-bg: var(--err-bg-dark);
+          --err-fg: var(--err-fg-dark);
+        }
+      }
+
+      @supports (color: light-dark(white, black)) {
+        :root {
+          --bg: light-dark(var(--bg-light), var(--bg-dark));
+          --surface: light-dark(var(--surface-light), var(--surface-dark));
+          --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+          --text: light-dark(var(--text-light), var(--text-dark));
+          --muted: light-dark(var(--muted-light), var(--muted-dark));
+          --border: light-dark(var(--border-light), var(--border-dark));
+          --accent: light-dark(var(--accent-light), var(--accent-dark));
+          --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
+          --ok-fg: light-dark(var(--ok-fg-light), var(--ok-fg-dark));
+          --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+          --warn-fg: light-dark(var(--warn-fg-light), var(--warn-fg-dark));
+          --err-bg: light-dark(var(--err-bg-light), var(--err-bg-dark));
+          --err-fg: light-dark(var(--err-fg-light), var(--err-fg-dark));
+        }
+      }
+    }
+
+    @layer base {
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.55;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      :where(a:any-link, button, input, select, .table-wrapper):focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .skip-link:focus {
+        position: fixed;
+        inset-block-start: 0.75rem;
+        inset-inline-start: 0.75rem;
+        z-index: 100;
+        padding: 0.5rem 0.9rem;
+        background: var(--surface);
+        border: 2px solid var(--accent);
+        border-radius: 0.4rem;
+      }
+    }
+
+    @layer components {
+      .container {
+        max-inline-size: 1200px;
+        margin-inline: auto;
+        padding-inline: 1rem;
+        padding-block: 1.25rem;
+      }
+
+      header {
+        border-block-end: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .header-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.4rem, 2.5vw, 2rem);
+      }
+
+      .subtitle {
+        margin-block: 0.25rem 0;
+        color: var(--muted);
+      }
+
+      nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      nav a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 36px;
+        padding-inline: 0.65rem;
+        border: 1px solid var(--border);
+        border-radius: 0.4rem;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 0.75rem;
+        margin-block: 1.25rem;
+      }
+
+      .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.85rem 1rem;
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .filters {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.85rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 1rem;
+        margin-block-end: 1rem;
+      }
+
+      .field label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-block-end: 0.3rem;
+      }
+
+      .field input,
+      .field select {
+        inline-size: 100%;
+        box-sizing: border-box;
+        min-block-size: 40px;
+        padding: 0.45rem 0.65rem;
+        border: 1px solid var(--border);
+        border-radius: 0.4rem;
+        background: var(--bg);
+        color: var(--text);
+        font: inherit;
+      }
+
+      .filter-status {
+        margin-block: 0.5rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .table-wrapper {
+        overflow: auto;
+        max-inline-size: 100%;
+        max-block-size: min(680px, 78vh);
+        container-type: inline-size;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+      }
+
+      table {
+        inline-size: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        text-align: start;
+        --label-1: "Tool";
+        --label-2: "Valid From";
+        --label-3: "Status";
+        --label-4: "Category";
+        --label-5: "Old / Broken Way";
+        --label-6: "Current Verified Way";
+        --label-7: "Official Proof";
+      }
+
+      caption {
+        text-align: start;
+        padding: 0.85rem 1rem;
+        font-weight: 600;
+        border-block-end: 1px solid var(--border);
+      }
+
+      thead {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface-alt);
+      }
+
+      th, td {
+        padding: 0.75rem 0.85rem;
+        border-block-end: 1px solid var(--border);
+        vertical-align: top;
+        font-size: 0.92rem;
+      }
+
+      tbody th {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+        background: var(--surface);
+        font-weight: 600;
+        min-inline-size: 140px;
+      }
+
+      tbody tr[hidden] {
+        display: none;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.15rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .badge-active {
+        background: var(--ok-bg);
+        color: var(--ok-fg);
+      }
+
+      .badge-deprecated {
+        background: var(--warn-bg);
+        color: var(--warn-fg);
+      }
+
+      .badge-removed {
+        background: var(--err-bg);
+        color: var(--err-fg);
+      }
+
+      .cat-pill {
+        font-weight: 600;
+        text-transform: capitalize;
+      }
+
+      .impact {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .replaced {
+        margin-block-start: 0.4rem;
+        padding: 0.35rem 0.5rem;
+        background: var(--surface-alt);
+        border-radius: 0.35rem;
+        font-size: 0.84rem;
+      }
+
+      @container (width < 700px) {
+        table, thead, tbody, tr, th, td {
+          display: block;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tr {
+          margin-block-end: 1rem;
+          border-block-end: 2px solid var(--border);
+        }
+
+        tbody th {
+          position: sticky;
+          inset-block-start: 0;
+          z-index: 2;
+          background: var(--surface-alt);
+        }
+
+        td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; }
+        td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; }
+        td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; }
+        td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 700; }
+        td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 700; }
+        td:nth-child(7)::before { content: var(--label-7) ": "; font-weight: 700; }
+      }
+
+      footer {
+        margin-block-start: 1.5rem;
+        padding-block: 1rem;
+        border-block-start: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="container header-inner">
+      <div>
+        <h1 id="main-heading" tabindex="-1">AI Truth Timeline</h1>
+        <p class="subtitle">Official-source-verified Active vs Deprecated changes across AI APIs, SDKs, Agent Frameworks, and Coding Tools.</p>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="./api/latest.json">JSON Feed</a></li>
+          <li><a href="./api/active_truth.json">Active Map JSON</a></li>
+          <li><a href="./llms.txt">llms.txt</a></li>
+          <li><a href="https://github.com/mhdoremon/ai-truth-timeline" target="_blank" rel="noopener noreferrer">GitHub Repo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" aria-label="Summary metrics">
+      <div class="stat-card">
+        <div class="stat-label">Verified Records</div>
+        <div class="stat-value">12</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Tools Indexed</div>
+        <div class="stat-value">8</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Rules</div>
+        <div class="stat-value">8</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Deprecated / Removed</div>
+        <div class="stat-value">4</div>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Filter timeline">
+      <div class="field">
+        <label for="search-input">Search keyword or syntax</label>
+        <input id="search-input" type="search" placeholder="e.g. Claude Opus, vLLM, proxy, RunState">
+      </div>
+      <div class="field">
+        <label for="tool-filter">Filter by tool</label>
+        <select id="tool-filter">
+          <option value="">All tools</option>
+          <option value="anthropic python sdk">Anthropic Python SDK</option>
+<option value="github copilot">GitHub Copilot</option>
+<option value="google genai python sdk">Google GenAI Python SDK</option>
+<option value="mcp python sdk">MCP Python SDK</option>
+<option value="openai agents sdk">OpenAI Agents SDK</option>
+<option value="openai python sdk">OpenAI Python SDK</option>
+<option value="pydanticai">PydanticAI</option>
+<option value="vllm">vLLM</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="status-filter">Filter by status</label>
+        <select id="status-filter">
+          <option value="">All statuses</option>
+          <option value="active">Active</option>
+          <option value="deprecated">Deprecated</option>
+          <option value="removed">Removed</option>
+        </select>
+      </div>
+    </section>
+
+    <p id="filter-status" class="filter-status" aria-live="polite">Showing 12 of 12 verified records.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="truth-table-caption" class="table-wrapper">
+      <table>
+        <caption id="truth-table-caption">Verified AI SDK, Model, and Coding Tool Changes (Latest First)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tool</th>
+            <th scope="col">Valid From</th>
+            <th scope="col">Status</th>
+            <th scope="col">Category</th>
+            <th scope="col">Old / Broken Way</th>
+            <th scope="col">Current Verified Way</th>
+            <th scope="col">Official Proof</th>
+          </tr>
+        </thead>
+        <tbody id="truth-tbody">
+          <tr data-tool="github copilot" data-status="active" data-category="limit_or_pricing_shift" data-search="github copilot limit_or_pricing_shift unset copilot code review billing defaulted to the licensed member&#x27;s personal entitlement announced nov 25, 2026: starting dec 30, 2026, unset copilot code review billing defaults to the organization (requiring ai credits paid usage) unless member is explicitly selected.">
+  <th scope="row">GitHub Copilot</th>
+  <td>2026-12-30</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">limit or pricing shift</span><br><span class="impact impact-high">high impact</span></td>
+  <td>Unset Copilot code review billing defaulted to the licensed member&#x27;s personal entitlement</td>
+  <td>Announced Nov 25, 2026: starting Dec 30, 2026, unset Copilot code review billing defaults to the organization (requiring AI Credits paid usage) unless Member is explicitly selected.</td>
+  <td><a href="https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="pydanticai" data-status="active" data-category="new_feature" data-search="pydanticai new_feature using legacy sqliteconversationstore / conversationconflict symbols use sqlitesessionstore, sessionconflict, and new compact_history() / compactionstartevent hooks introduced in v2.77.0.">
+  <th scope="row">PydanticAI</th>
+  <td>2026-11-27</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">new feature</span><br><span class="impact impact-medium">medium impact</span></td>
+  <td>Using legacy SqliteConversationStore / ConversationConflict symbols</td>
+  <td>Use SqliteSessionStore, SessionConflict, and new compact_history() / CompactionStartEvent hooks introduced in v2.77.0.</td>
+  <td><a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="pydanticai" data-status="deprecated" data-category="deprecation" data-search="pydanticai deprecation importing sqliteconversationstore and conversationconflict from pydantic_ai_harness.step_persistence.conversations renamed to sqlitesessionstore and sessionconflict in v2.77.0 (old names still import with harnessdeprecationwarning).">
+  <th scope="row">PydanticAI</th>
+  <td>2026-11-27</td>
+  <td><span class="badge badge-deprecated">deprecated</span></td>
+  <td><span class="cat-pill">deprecation</span><br><span class="impact impact-medium">medium impact</span></td>
+  <td>Importing SqliteConversationStore and ConversationConflict from pydantic_ai_harness.step_persistence.conversations</td>
+  <td>Renamed to SqliteSessionStore and SessionConflict in v2.77.0 (old names still import with HarnessDeprecationWarning).<div class="replaced"><strong>Replaced by:</strong> pydantic-ai-2026-11-27-sqlite-session-store</div></td>
+  <td><a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="pydanticai" data-status="deprecated" data-category="deprecation" data-search="pydanticai deprecation using gemini-2.5-pro or gemini-2.5-flash silently in googlemodel/googleinteractionsmodel v2.76.0+ emits deprecatedmodelwarning (userwarning) on requests to gemini-2.5-pro and gemini-2.5-flash (fails strict filterwarnings=error test suites unless upgraded or suppressed).">
+  <th scope="row">PydanticAI</th>
+  <td>2026-11-26</td>
+  <td><span class="badge badge-deprecated">deprecated</span></td>
+  <td><span class="cat-pill">deprecation</span><br><span class="impact impact-high">high impact</span></td>
+  <td>Using gemini-2.5-pro or gemini-2.5-flash silently in GoogleModel/GoogleInteractionsModel</td>
+  <td>v2.76.0+ emits DeprecatedModelWarning (UserWarning) on requests to gemini-2.5-pro and gemini-2.5-flash (fails strict filterwarnings=error test suites unless upgraded or suppressed).<div class="replaced"><strong>Replaced by:</strong> Move to current Gemini 3+ replacements or filter DeprecatedModelWarning</div></td>
+  <td><a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.76.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="openai python sdk" data-status="active" data-category="new_feature" data-search="openai python sdk new_feature manual client-side session truncation and external budget alerts only v3.60.0 adds spend alerts, response compaction fields, and session vault updates in the official api surface.">
+  <th scope="row">OpenAI Python SDK</th>
+  <td>2026-11-26</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">new feature</span><br><span class="impact impact-medium">medium impact</span></td>
+  <td>Manual client-side session truncation and external budget alerts only</td>
+  <td>v3.60.0 adds spend alerts, response compaction fields, and session vault updates in the official API surface.</td>
+  <td><a href="https://github.com/openai/openai-python/releases/tag/v3.60.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="anthropic python sdk" data-status="active" data-category="breaking_change" data-search="anthropic python sdk breaking_change assuming no_proxy env var bypassed explicit proxy= in defaulthttpxclient in v2.14.0+, explicit proxy= routes all requests (including no_proxy hosts) through that proxy; pass mounts={&quot;all://that.host&quot;: none} to exempt a host.">
+  <th scope="row">Anthropic Python SDK</th>
+  <td>2026-11-24</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">breaking change</span><br><span class="impact impact-medium">medium impact</span></td>
+  <td>Assuming NO_PROXY env var bypassed explicit proxy= in DefaultHttpxClient</td>
+  <td>In v2.14.0+, explicit proxy= routes all requests (including NO_PROXY hosts) through that proxy; pass mounts={&quot;all://that.host&quot;: None} to exempt a host.</td>
+  <td><a href="https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.14.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="openai agents sdk" data-status="active" data-category="breaking_change" data-search="openai agents sdk breaking_change persisted runstate schema 1.22 in v1.0.0-alpha.1 v1.0.0-alpha.2 writes runstate schema 1.24 (and v2 resumablesession checkpoints); upgrade checkpoint readers before writers because alpha.1 cannot read alpha.2 snapshots.">
+  <th scope="row">OpenAI Agents SDK</th>
+  <td>2026-11-23</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">breaking change</span><br><span class="impact impact-high">high impact</span></td>
+  <td>Persisted RunState schema 1.22 in v1.0.0-alpha.1</td>
+  <td>v1.0.0-alpha.2 writes RunState schema 1.24 (and v2 ResumableSession checkpoints); upgrade checkpoint readers before writers because alpha.1 cannot read alpha.2 snapshots.</td>
+  <td><a href="https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.2" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="anthropic python sdk" data-status="deprecated" data-category="model_retirement" data-search="anthropic python sdk model_retirement using claude opus 4.5 in production api requests claude opus 4.5 marked deprecated in v2.13.0 with end-of-life scheduled for january 22, 2027; migrate before eol.">
+  <th scope="row">Anthropic Python SDK</th>
+  <td>2026-11-23</td>
+  <td><span class="badge badge-deprecated">deprecated</span></td>
+  <td><span class="cat-pill">model retirement</span><br><span class="impact impact-high">high impact</span></td>
+  <td>Using Claude Opus 4.5 in production API requests</td>
+  <td>Claude Opus 4.5 marked deprecated in v2.13.0 with end-of-life scheduled for January 22, 2027; migrate before EOL.<div class="replaced"><strong>Replaced by:</strong> Use newer Claude 4.6/5 series models per Anthropic release notes before Jan 22, 2027</div></td>
+  <td><a href="https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.13.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="anthropic python sdk" data-status="active" data-category="breaking_change" data-search="anthropic python sdk breaking_change sending anthropic-user-profile-id http header on anthropicbedrock requests in v2.12.0+, user_profile_id is sent in the request body instead of the header; unsupported bedrock models now return http 400 rather than ignoring it.">
+  <th scope="row">Anthropic Python SDK</th>
+  <td>2026-11-20</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">breaking change</span><br><span class="impact impact-medium">medium impact</span></td>
+  <td>Sending anthropic-user-profile-id HTTP header on AnthropicBedrock requests</td>
+  <td>In v2.12.0+, user_profile_id is sent in the request body instead of the header; unsupported Bedrock models now return HTTP 400 rather than ignoring it.</td>
+  <td><a href="https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.12.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="google genai python sdk" data-status="active" data-category="deprecation" data-search="google genai python sdk deprecation calling live api or context caches against the stable v1 api version official v3.5.0 docs clarify live api and caches are not available on v1; use v1alpha/v1beta (or new experimental live interactions websocket/webrtc sdk support).">
+  <th scope="row">Google GenAI Python SDK</th>
+  <td>2026-11-18</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">deprecation</span><br><span class="impact impact-high">high impact</span></td>
+  <td>Calling Live API or context caches against the stable v1 API version</td>
+  <td>Official v3.5.0 docs clarify Live API and caches are not available on v1; use v1alpha/v1beta (or new experimental Live Interactions WebSocket/WebRTC SDK support).</td>
+  <td><a href="https://github.com/googleapis/python-genai/releases/tag/v3.5.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="vllm" data-status="removed" data-category="breaking_change" data-search="vllm breaking_change setting vllm_use_v2_model_runner=0, default --block-size 16, fp_quant/marlin w4a8, or cuda 12.9 / rocm 7.2 images v0.34.0 removes model runner v1 (fails at startup if disabled), defaults --block-size to 64, enables extensible kv cache by default (omit gpu_memory_utilization in most configs), and drops fp_quant, marlin w4a8, and rocm 7.2.">
+  <th scope="row">vLLM</th>
+  <td>2026-11-16</td>
+  <td><span class="badge badge-removed">removed</span></td>
+  <td><span class="cat-pill">breaking change</span><br><span class="impact impact-high">high impact</span></td>
+  <td>Setting VLLM_USE_V2_MODEL_RUNNER=0, default --block-size 16, fp_quant/Marlin W4A8, or CUDA 12.9 / ROCm 7.2 images</td>
+  <td>v0.34.0 removes Model Runner V1 (fails at startup if disabled), defaults --block-size to 64, enables extensible KV cache by default (omit gpu_memory_utilization in most configs), and drops fp_quant, Marlin W4A8, and ROCm 7.2.<div class="replaced"><strong>Replaced by:</strong> Model Runner V2 + Extensible KV cache defaults in v0.34.0</div></td>
+  <td><a href="https://github.com/vllm-project/vllm/releases/tag/v0.34.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="mcp python sdk" data-status="active" data-category="breaking_change" data-search="mcp python sdk breaking_change invalid x-mcp-header tool annotations silently dropped by clients in v2.3.0+, invalid x-mcp-header annotations (non-str/int/bool, optional without withjsonschema, case collisions) fail immediately at registration with invalidsignature; requires httpx2&gt;=2.10.0.">
+  <th scope="row">MCP Python SDK</th>
+  <td>2026-10-02</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">breaking change</span><br><span class="impact impact-high">high impact</span></td>
+  <td>Invalid x-mcp-header tool annotations silently dropped by clients</td>
+  <td>In v2.3.0+, invalid x-mcp-header annotations (non-str/int/bool, optional without WithJsonSchema, case collisions) fail immediately at registration with InvalidSignature; requires httpx2&gt;=2.10.0.</td>
+  <td><a href="https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="container">
+    Last built: 2026-11-28 18:34 UTC &middot; Maintained with strict primary-source provenance by <code>mhdoremon/ai-truth-timeline</code>.
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("search-input");
+    const toolFilter = document.getElementById("tool-filter");
+    const statusFilter = document.getElementById("status-filter");
+    const rows = Array.from(document.querySelectorAll("#truth-tbody tr"));
+    const statusEl = document.getElementById("filter-status");
+    let announceTimer = null;
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      const tool = toolFilter.value;
+      const st = statusFilter.value;
+      let visible = 0;
+
+      for (const row of rows) {
+        const matchTool = !tool || row.dataset.tool === tool;
+        const matchStatus = !st || row.dataset.status === st;
+        const matchQuery = !q || row.dataset.search.includes(q);
+        const show = matchTool && matchStatus && matchQuery;
+        row.hidden = !show;
+        if (show) visible++;
+      }
+
+      clearTimeout(announceTimer);
+      announceTimer = setTimeout(() => {
+        statusEl.textContent = `Showing ${visible} of ${rows.length} verified records.`;
+      }, 150);
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    toolFilter.addEventListener("change", applyFilters);
+    statusFilter.addEventListener("change", applyFilters);
+  </script>
+</body>
+</html>
