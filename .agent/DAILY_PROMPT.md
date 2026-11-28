@@ -2,9 +2,10 @@
 
 Run one daily maintenance cycle for **AI Truth Timeline** at `C:\Users\HCI\.gemini\antigravity\scratch\ai-truth-timeline`:
 
-1. **Load Compact Context Only:**
+1. **Load Compact Context Only & Once-Per-Day Check:**
    - Read `.agent/IDENTITY.md`, `.agent/RULEBOOK.md`, `.agent/COMPACT_PROTOCOL.md`, `.agent/MEMORY_COMPACT.md`, and `.agent/STATE.json`.
    - Do NOT assume any chat history. Treat `.agent/` + `data/` as the sole source of truth.
+   - Compare today's `Asia/Kolkata` date (`YYYY-MM-DD`) against `last_run_date` in `.agent/STATE.json`. If `last_run_date == today` (and not an explicit manual force-check), immediately reply `Already completed for today (<date>).` and stop without re-running scripts.
 
 2. **Fetch Official Updates:**
    - Run `node scripts/fetch_updates.mjs` inside the workspace.
