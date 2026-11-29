@@ -8,8 +8,8 @@ Run one daily maintenance cycle for **AI Truth Timeline** at `C:\Users\HCI\.gemi
    - Compare today's `Asia/Kolkata` date (`YYYY-MM-DD`) against `last_run_date` in `.agent/STATE.json`. If `last_run_date == today` (and not an explicit manual force-check), immediately reply `Already completed for today (<date>).` and stop without re-running scripts.
 
 2. **Fetch Official Updates:**
-   - Run `node scripts/fetch_updates.mjs` inside the workspace.
-   - Read `data/raw_cache/latest_fetch.json` ONLY for sources marked `updated` or `error`.
+   - Run `node C:\Users\HCI\.gemini\antigravity\scratch\ai-truth-timeline\scripts\fetch_updates.mjs` (no `cd` needed).
+   - Read `data/raw_cache/latest_fetch.json` ONLY for sources marked `updated` or `error` (and `own_repo_health`).
 
 3. **Verify & Record Changes:**
    - For each updated source, verify genuine breaking changes, deprecations, model retirements, security fixes, or major limit/feature changes against its official URL.
@@ -23,8 +23,8 @@ Run one daily maintenance cycle for **AI Truth Timeline** at `C:\Users\HCI\.gemi
    - Fix any verified factual bug backed by an official source URL; log community feedback + drafted safe replies in `data/daily/YYYY-MM-DD.md` so the owner can approve posting from the main control chat.
 
 5. **Rebuild Site, Update Compact State & Push Safely:**
-   - Run `py scripts/build_site.py` to regenerate `docs/index.html`, `docs/api/*.json`, `docs/llms.txt`, and `README.md`.
+   - Run `py C:\Users\HCI\.gemini\antigravity\scratch\ai-truth-timeline\scripts\build_site.py` to regenerate `docs/index.html`, `docs/api/*.json`, `docs/llms.txt`, and `README.md`.
    - Update `.agent/STATE.json` (`last_run_date`, `sources_state`, `stats`, `github_engagement`).
    - Write today's concise digest to `data/daily/YYYY-MM-DD.md`.
    - If `7+` days since `last_compacted_on` or `.agent/MEMORY_COMPACT.md` exceeds `70` lines, compact older notes into `data/archive/memory-YYYY-MM.md` keeping `.agent/MEMORY_COMPACT.md` `<= 80` lines.
-   - Run `git status --short`, verify no secrets or accidental deletions, then `git add` and `git commit` (NEVER `--force` push or `reset --hard`), and `git push origin main` if remote is configured.
+   - Run `git -C C:\Users\HCI\.gemini\antigravity\scratch\ai-truth-timeline status`, verify no secrets or accidental deletions, then `git -C C:\Users\HCI\.gemini\antigravity\scratch\ai-truth-timeline add`, `commit` (NEVER `--force` push or `reset --hard`), and `git -C C:\Users\HCI\.gemini\antigravity\scratch\ai-truth-timeline push origin main`.
