@@ -147,7 +147,7 @@
     },
     {
       "id": "cursor-changelog",
-      "name": "Cursor IDE",
+      "name": "Grok Build (formerly Cursor)",
       "category": "AI Coding Tool",
       "type": "web_changelog",
       "url": "https://cursor.com/changelog",

@@ -650,6 +650,34 @@ AI web search frequently blends outdated 2024–2025 tutorials with current docs
 """
 
 
+def build_sitemap(records: list[dict]) -> str:
+    latest_date = records[0]["valid_from"] if records else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    base = "https://mhdoremon.github.io/ai-truth-timeline"
+    urls = [
+        (f"{base}/", "daily", "1.0"),
+        (f"{base}/llms.txt", "daily", "0.8"),
+        (f"{base}/api/latest.json", "daily", "0.9"),
+        (f"{base}/api/active_truth.json", "daily", "0.8"),
+    ]
+    items = "\n".join(
+        f"  <url><loc>{loc}</loc><lastmod>{latest_date}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
+        for loc, freq, prio in urls
+    )
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{items}
+</urlset>
+"""
+
+
+def build_robots() -> str:
+    return """User-agent: *
+Allow: /
+
+Sitemap: https://mhdoremon.github.io/ai-truth-timeline/sitemap.xml
+"""
+
+
 def main() -> None:
     records = load_records()
     active_truth = build_active_truth(records)
@@ -670,6 +698,8 @@ def main() -> None:
     )
     (DOCS_DIR / "llms.txt").write_text(build_llms_txt(records, active_truth), encoding="utf-8")
     (DOCS_DIR / "index.html").write_text(build_html(records, active_truth), encoding="utf-8")
+    (DOCS_DIR / "sitemap.xml").write_text(build_sitemap(records), encoding="utf-8")
+    (DOCS_DIR / "robots.txt").write_text(build_robots(), encoding="utf-8")
     README_PATH.write_text(build_readme(records, active_truth), encoding="utf-8")
     print(f"Built site and feeds: {len(records)} records across {active_truth['tools_count']} tools.")
 

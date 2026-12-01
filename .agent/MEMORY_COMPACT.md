@@ -13,4 +13,4 @@
 - Python uses `py` (Python 3.14.4). GitHub CLI (`gh version 2.106.0`) is installed at `C:\Program Files\GitHub CLI\gh.exe` and authenticated as `mhdoremon`.
 - `pydantic-ai` has a pinned `clai2-bleeding` release above `v2.77.0`; `fetch_updates.mjs` sorts releases by `published_at` descending to catch true latest tags.
 - `fetch_updates.mjs` uses `gh api` when available to stay under the 5,000 req/hr authenticated rate limit instead of the 60 req/hr IP cap.
-- Cursor IDE rebranded to Grok Build (`2026-11-30`); `cursor.com/changelog` still loads with a banner linking to `grok.com/product/build`. Watch for URL migration.
+- Cursor IDE renamed to Grok Build (formerly Cursor) in `config/sources.json` (`2026-12-01`); `cursor.com/changelog` still loads with banner linking to `grok.com/product/build`—watch for URL migration.
