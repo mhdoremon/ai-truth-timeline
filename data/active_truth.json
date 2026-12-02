@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-02T04:48:21.514103+00:00",
-  "total_records": 25,
-  "tools_count": 13,
+  "generated_at": "2026-12-02T18:48:03.045752+00:00",
+  "total_records": 30,
+  "tools_count": 14,
   "tools": [
     {
       "tool": "GitHub Copilot",
@@ -17,6 +17,18 @@
           "new_way": "Announced Nov 25, 2026: starting Dec 30, 2026, unset Copilot code review billing defaults to the organization (requiring AI Credits paid usage) unless Member is explicitly selected.",
           "impact": "high",
           "source_url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization"
+        },
+        {
+          "id": "github-copilot-2026-12-02-usage-report-userid-column",
+          "tool": "GitHub Copilot",
+          "category": "breaking_change",
+          "status": "active",
+          "valid_from": "2026-12-02",
+          "replaced_by": null,
+          "old_way": "Parsing detailed, AI usage, or premium request usage report exports by fixed column positions after username and expecting one combined empty-username row for deleted accounts",
+          "new_way": "Usage reports with a username column now insert a user_id column next to it, shifting every subsequent column one position right (read by header name) and separating deleted accounts into individual rows.",
+          "impact": "medium",
+          "source_url": "https://github.blog/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/"
         }
       ],
       "deprecated_or_removed": [
@@ -48,6 +60,74 @@
       "latest_date": "2026-12-30"
     },
     {
+      "tool": "PydanticAI",
+      "active": [
+        {
+          "id": "pydantic-ai-2026-12-02-v278-durable-fallback-breaking",
+          "tool": "PydanticAI",
+          "category": "breaking_change",
+          "status": "active",
+          "valid_from": "2026-12-02",
+          "replaced_by": null,
+          "old_way": "Running realtime sessions inside durable workflows, catching UserError on unsupported model profiles without fallback, calling get_output()/stream_output() after cancel(), or relying on CodeMode max_duration_seconds under non-Temporal durable engines",
+          "new_way": "v2.78.0 raises UserError for realtime sessions in durable workflow code, adds ModelFeatureUnsupportedError (so FallbackModel falls back and raises FallbackExceptionGroup), raises UserError on get_output()/stream_output() after cancel(), disables CodeMode max_duration_seconds across all durable engines, marks output tool parts with tool_kind='output', and raises MistralProvider timeout from 300s to 600s.",
+          "impact": "high",
+          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0"
+        },
+        {
+          "id": "pydantic-ai-2026-11-27-sqlite-session-store",
+          "tool": "PydanticAI",
+          "category": "new_feature",
+          "status": "active",
+          "valid_from": "2026-11-27",
+          "replaced_by": null,
+          "old_way": "Using legacy SqliteConversationStore / ConversationConflict symbols",
+          "new_way": "Use SqliteSessionStore, SessionConflict, and new compact_history() / CompactionStartEvent hooks introduced in v2.77.0.",
+          "impact": "medium",
+          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0"
+        }
+      ],
+      "deprecated_or_removed": [
+        {
+          "id": "pydantic-ai-2026-12-02-v278-deprecations",
+          "tool": "PydanticAI",
+          "category": "deprecation",
+          "status": "deprecated",
+          "valid_from": "2026-12-02",
+          "replaced_by": "AnnounceCurrentTime, PromptedOutput(template=...), and pax herdr source/rows config",
+          "old_way": "Using CurrentTime (pydantic_ai_harness.current_time), MistralModel(json_mode_schema_prompt=...) / SIMPLE_JSON_TYPE_MAPPING / VALID_JSON_TYPE_MAPPING, or herdr clai2 / rows_by_agent.clai2 config",
+          "new_way": "v2.78.0 deprecates CurrentTime in favor of AnnounceCurrentTime (HarnessDeprecationWarning; isinstance(AnnounceCurrentTime(), CurrentTime) is False), deprecates MistralModel JSON prompt mappings (PydanticAIDeprecationWarning), and reports Pax to herdr as pax instead of clai2 (rows_by_agent.clai2 causes config rejection).",
+          "impact": "medium",
+          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0"
+        },
+        {
+          "id": "pydantic-ai-2026-11-27-session-store",
+          "tool": "PydanticAI",
+          "category": "deprecation",
+          "status": "deprecated",
+          "valid_from": "2026-11-27",
+          "replaced_by": "pydantic-ai-2026-11-27-sqlite-session-store",
+          "old_way": "Importing SqliteConversationStore and ConversationConflict from pydantic_ai_harness.step_persistence.conversations",
+          "new_way": "Renamed to SqliteSessionStore and SessionConflict in v2.77.0 (old names still import with HarnessDeprecationWarning).",
+          "impact": "medium",
+          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0"
+        },
+        {
+          "id": "pydantic-ai-2026-11-26-gemini25-warn",
+          "tool": "PydanticAI",
+          "category": "deprecation",
+          "status": "deprecated",
+          "valid_from": "2026-11-26",
+          "replaced_by": "Move to current Gemini 3+ replacements or filter DeprecatedModelWarning",
+          "old_way": "Using gemini-2.5-pro or gemini-2.5-flash silently in GoogleModel/GoogleInteractionsModel",
+          "new_way": "v2.76.0+ emits DeprecatedModelWarning (UserWarning) on requests to gemini-2.5-pro and gemini-2.5-flash (fails strict filterwarnings=error test suites unless upgraded or suppressed).",
+          "impact": "high",
+          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.76.0"
+        }
+      ],
+      "latest_date": "2026-12-02"
+    },
+    {
       "tool": "OpenAI Codex CLI",
       "active": [
         {
@@ -61,6 +141,68 @@
           "new_way": "rust-v0.173.0 shares MCP connections by default, lets synchronous command and MCP PreToolUse hooks set onFailure=\"block\" to halt execution, and allows admins to block daemon updates via features.daemon_updates = false.",
           "impact": "medium",
           "source_url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0"
+        }
+      ],
+      "deprecated_or_removed": [],
+      "latest_date": "2026-12-02"
+    },
+    {
+      "tool": "OpenAI Agents SDK",
+      "active": [
+        {
+          "id": "openai-agents-2026-12-02-v1a3-codex-namespace",
+          "tool": "OpenAI Agents SDK",
+          "category": "breaking_change",
+          "status": "active",
+          "valid_from": "2026-12-02",
+          "replaced_by": null,
+          "old_way": "Importing from the agents alias or using a root provider switch in v1.0.0-alpha.2, and reading result.final_output on root Agent/Runner",
+          "new_way": "v1.0.0-alpha.3 removes the agents alias and root provider switch: openai_agents.Agent/Runner always uses the Codex harness and result.output_text; move existing Python loops to openai_agents.classic and Realtime to openai_agents.realtime.",
+          "impact": "high",
+          "source_url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3"
+        },
+        {
+          "id": "openai-agents-2026-12-01-approval-security-schema",
+          "tool": "OpenAI Agents SDK",
+          "category": "breaking_change",
+          "status": "active",
+          "valid_from": "2026-12-01",
+          "replaced_by": null,
+          "old_way": "Changing tool approval defaults could allow previously rejected tool calls to run; Chat Completions forwarded ModelSettings.max_tokens directly; RunState schema < 1.26",
+          "new_way": "v0.26.2 fixes the tool-approval security risk by preserving per-call decisions, sends ModelSettings.max_tokens as max_completion_tokens by default on api.openai.com, and writes RunState schema 1.26 (rejected by v0.26.1\u2014upgrade readers first).",
+          "impact": "high",
+          "source_url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2"
+        },
+        {
+          "id": "openai-agents-2026-11-23-runstate-v1a2",
+          "tool": "OpenAI Agents SDK",
+          "category": "breaking_change",
+          "status": "active",
+          "valid_from": "2026-11-23",
+          "replaced_by": null,
+          "old_way": "Persisted RunState schema 1.22 in v1.0.0-alpha.1",
+          "new_way": "v1.0.0-alpha.2 writes RunState schema 1.24 (and v2 ResumableSession checkpoints); upgrade checkpoint readers before writers because alpha.1 cannot read alpha.2 snapshots.",
+          "impact": "high",
+          "source_url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.2"
+        }
+      ],
+      "deprecated_or_removed": [],
+      "latest_date": "2026-12-02"
+    },
+    {
+      "tool": "Gemini CLI",
+      "active": [
+        {
+          "id": "gemini-cli-2026-12-02-a2a-auth-breaking",
+          "tool": "Gemini CLI",
+          "category": "breaking_change",
+          "status": "active",
+          "valid_from": "2026-12-02",
+          "replaced_by": null,
+          "old_way": "Running Gemini CLI's a2a-server without GEMINI_IPC_SECRET or CODER_AGENT_AUTH_TOKEN, or querying endpoints (including the agent card) without an Authorization: Bearer header or from non-loopback Host/Origin",
+          "new_way": "v0.72.0 enforces bearer token auth (GEMINI_IPC_SECRET or CODER_AGENT_AUTH_TOKEN; 500 if unset, 401 if missing/invalid on every request including agent card) and loopback-only Host/Origin validation (403 otherwise) on a2a-server.",
+          "impact": "high",
+          "source_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0"
         }
       ],
       "deprecated_or_removed": [],
@@ -115,37 +257,6 @@
           "source_url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0"
         }
       ],
-      "latest_date": "2026-12-01"
-    },
-    {
-      "tool": "OpenAI Agents SDK",
-      "active": [
-        {
-          "id": "openai-agents-2026-12-01-approval-security-schema",
-          "tool": "OpenAI Agents SDK",
-          "category": "breaking_change",
-          "status": "active",
-          "valid_from": "2026-12-01",
-          "replaced_by": null,
-          "old_way": "Changing tool approval defaults could allow previously rejected tool calls to run; Chat Completions forwarded ModelSettings.max_tokens directly; RunState schema < 1.26",
-          "new_way": "v0.26.2 fixes the tool-approval security risk by preserving per-call decisions, sends ModelSettings.max_tokens as max_completion_tokens by default on api.openai.com, and writes RunState schema 1.26 (rejected by v0.26.1\u2014upgrade readers first).",
-          "impact": "high",
-          "source_url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2"
-        },
-        {
-          "id": "openai-agents-2026-11-23-runstate-v1a2",
-          "tool": "OpenAI Agents SDK",
-          "category": "breaking_change",
-          "status": "active",
-          "valid_from": "2026-11-23",
-          "replaced_by": null,
-          "old_way": "Persisted RunState schema 1.22 in v1.0.0-alpha.1",
-          "new_way": "v1.0.0-alpha.2 writes RunState schema 1.24 (and v2 ResumableSession checkpoints); upgrade checkpoint readers before writers because alpha.1 cannot read alpha.2 snapshots.",
-          "impact": "high",
-          "source_url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.2"
-        }
-      ],
-      "deprecated_or_removed": [],
       "latest_date": "2026-12-01"
     },
     {
@@ -297,50 +408,6 @@
       ],
       "deprecated_or_removed": [],
       "latest_date": "2026-11-30"
-    },
-    {
-      "tool": "PydanticAI",
-      "active": [
-        {
-          "id": "pydantic-ai-2026-11-27-sqlite-session-store",
-          "tool": "PydanticAI",
-          "category": "new_feature",
-          "status": "active",
-          "valid_from": "2026-11-27",
-          "replaced_by": null,
-          "old_way": "Using legacy SqliteConversationStore / ConversationConflict symbols",
-          "new_way": "Use SqliteSessionStore, SessionConflict, and new compact_history() / CompactionStartEvent hooks introduced in v2.77.0.",
-          "impact": "medium",
-          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0"
-        }
-      ],
-      "deprecated_or_removed": [
-        {
-          "id": "pydantic-ai-2026-11-27-session-store",
-          "tool": "PydanticAI",
-          "category": "deprecation",
-          "status": "deprecated",
-          "valid_from": "2026-11-27",
-          "replaced_by": "pydantic-ai-2026-11-27-sqlite-session-store",
-          "old_way": "Importing SqliteConversationStore and ConversationConflict from pydantic_ai_harness.step_persistence.conversations",
-          "new_way": "Renamed to SqliteSessionStore and SessionConflict in v2.77.0 (old names still import with HarnessDeprecationWarning).",
-          "impact": "medium",
-          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0"
-        },
-        {
-          "id": "pydantic-ai-2026-11-26-gemini25-warn",
-          "tool": "PydanticAI",
-          "category": "deprecation",
-          "status": "deprecated",
-          "valid_from": "2026-11-26",
-          "replaced_by": "Move to current Gemini 3+ replacements or filter DeprecatedModelWarning",
-          "old_way": "Using gemini-2.5-pro or gemini-2.5-flash silently in GoogleModel/GoogleInteractionsModel",
-          "new_way": "v2.76.0+ emits DeprecatedModelWarning (UserWarning) on requests to gemini-2.5-pro and gemini-2.5-flash (fails strict filterwarnings=error test suites unless upgraded or suppressed).",
-          "impact": "high",
-          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.76.0"
-        }
-      ],
-      "latest_date": "2026-11-27"
     },
     {
       "tool": "Google GenAI Python SDK",
