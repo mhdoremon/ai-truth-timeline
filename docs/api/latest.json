@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T14:51:41.771902+00:00",
-  "total_records": 17,
+  "generated_at": "2026-12-02T04:48:21.514103+00:00",
+  "total_records": 25,
   "records": [
     {
       "id": "github-copilot-2026-11-25-org-billing",
@@ -13,6 +13,102 @@
       "new_way": "Announced Nov 25, 2026: starting Dec 30, 2026, unset Copilot code review billing defaults to the organization (requiring AI Credits paid usage) unless Member is explicitly selected.",
       "impact": "high",
       "source_url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization"
+    },
+    {
+      "id": "openai-codex-cli-2026-12-02-mcp-sharing-hooks",
+      "tool": "OpenAI Codex CLI",
+      "category": "new_feature",
+      "status": "active",
+      "valid_from": "2026-12-02",
+      "replaced_by": null,
+      "old_way": "Unshared MCP connections per session without PreToolUse blocking hooks or daemon update lockouts",
+      "new_way": "rust-v0.173.0 shares MCP connections by default, lets synchronous command and MCP PreToolUse hooks set onFailure=\"block\" to halt execution, and allows admins to block daemon updates via features.daemon_updates = false.",
+      "impact": "medium",
+      "source_url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0"
+    },
+    {
+      "id": "vercel-ai-sdk-2026-12-01-speech-translation-transcription-stable",
+      "tool": "Vercel AI SDK",
+      "category": "deprecation",
+      "status": "deprecated",
+      "valid_from": "2026-12-01",
+      "replaced_by": "streamSpeechTranslation, streamTranscription, and speechTranslation() in ai@7.0.187",
+      "old_way": "Calling experimental_streamTranslate, experimental_streamTranscribe, or provider translation() shortcut",
+      "new_way": "ai@7.0.187 promotes streamSpeechTranslation, streamTranscription, and speechTranslation() to stable; experimental_streamTranslate, experimental_streamTranscribe, and translation() remain only as deprecated aliases.",
+      "impact": "medium",
+      "source_url": "https://github.com/vercel/ai/releases/tag/ai%407.0.187"
+    },
+    {
+      "id": "transformers-2026-12-01-moe-tp-subprocessor-deprecated",
+      "tool": "Hugging Face Transformers",
+      "category": "deprecation",
+      "status": "deprecated",
+      "valid_from": "2026-12-01",
+      "replaced_by": "Expert parallelism (EP) for MoE and ProcessorMixin.from_dict / keyword args in v5.25.0",
+      "old_way": "Using tensor parallelism (TP) on MoE layers, non-keyword sub-processor loading arguments, or megablocksmoe / FalconMamba mamba_inner_fn kernels",
+      "new_way": "v5.25.0 deprecates TP on MoE (#50897) and non-keyword sub-processor loading (adding ProcessorMixin.from_dict, #50428), and removes legacy megablocksmoe and FalconMamba mamba_inner_fn kernels.",
+      "impact": "medium",
+      "source_url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0"
+    },
+    {
+      "id": "transformers-2026-12-01-kernels-default",
+      "tool": "Hugging Face Transformers",
+      "category": "breaking_change",
+      "status": "active",
+      "valid_from": "2026-12-01",
+      "replaced_by": null,
+      "old_way": "Opt-in Hub kernels (use_kernels=False), separate flash-attn install for flash_attention_2, and earlier Molmo2 frame sampling / batch-global pooling offsets",
+      "new_way": "v5.25.0 makes kernels a base dependency with use_kernels=True by default in from_pretrained() (flash_attention_2 falls back to Hub kernels; pass use_kernels=False to opt out), removes freeze_encoder, and changes Molmo2 video frame sampling and per-item pooling indices.",
+      "impact": "high",
+      "source_url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0"
+    },
+    {
+      "id": "openai-agents-2026-12-01-approval-security-schema",
+      "tool": "OpenAI Agents SDK",
+      "category": "breaking_change",
+      "status": "active",
+      "valid_from": "2026-12-01",
+      "replaced_by": null,
+      "old_way": "Changing tool approval defaults could allow previously rejected tool calls to run; Chat Completions forwarded ModelSettings.max_tokens directly; RunState schema < 1.26",
+      "new_way": "v0.26.2 fixes the tool-approval security risk by preserving per-call decisions, sends ModelSettings.max_tokens as max_completion_tokens by default on api.openai.com, and writes RunState schema 1.26 (rejected by v0.26.1\u2014upgrade readers first).",
+      "impact": "high",
+      "source_url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2"
+    },
+    {
+      "id": "github-copilot-2026-12-01-org-model-rules-sunset",
+      "tool": "GitHub Copilot",
+      "category": "deprecation",
+      "status": "deprecated",
+      "valid_from": "2026-12-01",
+      "replaced_by": "Organization model settings, enterprise model policy, or enterprise teams mode by Jan 12, 2027",
+      "old_way": "Creating or managing targeted organization model rules (preview) for Copilot Business and Copilot Enterprise",
+      "new_way": "Closed to new enterprise adoption on Dec 1, 2026; GitHub will migrate remaining rules to org/enterprise model settings and remove targeted organization model rules completely on Jan 12, 2027.",
+      "impact": "high",
+      "source_url": "https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/"
+    },
+    {
+      "id": "claude-code-2026-12-01-autocompact-hooks-slack",
+      "tool": "Claude Code CLI",
+      "category": "limit_or_pricing_shift",
+      "status": "active",
+      "valid_from": "2026-12-01",
+      "replaced_by": null,
+      "old_way": "Larger/unbounded auto-compact defaults on 1M models, ignored PostToolUse rewrite shape mismatches, and legacy Claude in Slack app replies outside Claude Tag",
+      "new_way": "v2.1.334 sets auto-compact near 400K on most current 1M models (including -p and SDK runs), errors on managed PostToolUse rewrites that do not match the tool's output shape, and removes legacy Claude in Slack answers in workspaces not connected to Claude Tag.",
+      "impact": "medium",
+      "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+    },
+    {
+      "id": "anthropic-sdk-2026-12-01-bash-session-limits",
+      "tool": "Anthropic Python SDK",
+      "category": "breaking_change",
+      "status": "active",
+      "valid_from": "2026-12-01",
+      "replaced_by": null,
+      "old_way": "Constructing BashSession() directly, expecting 120s bash / 150s tool timeouts, 100 KiB bash output / 256 KiB read view_range, or calling bash after shell exit",
+      "new_way": "v2.16.0 requires BashSession.start(), refuses bash calls after shell end until restart, sets 295s bash / 325s tool timeouts, truncates output after 30,000 chars (saving full output to file), lowers read view_range threshold to 110,000 bytes, and caches transform_schema() per model.",
+      "impact": "medium",
+      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.16.0"
     },
     {
       "id": "openai-python-2026-11-30-evals-prompts-deprecated",
