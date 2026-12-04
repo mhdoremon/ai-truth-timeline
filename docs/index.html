@@ -410,7 +410,7 @@
     <section class="stats-grid" aria-label="Summary metrics">
       <div class="stat-card">
         <div class="stat-label">Verified Records</div>
-        <div class="stat-value">30</div>
+        <div class="stat-value">36</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Tools Indexed</div>
@@ -418,11 +418,11 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Active Rules</div>
-        <div class="stat-value">19</div>
+        <div class="stat-value">24</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Deprecated / Removed</div>
-        <div class="stat-value">11</div>
+        <div class="stat-value">12</div>
       </div>
     </section>
 
@@ -462,7 +462,7 @@
       </div>
     </section>
 
-    <p id="filter-status" class="filter-status" aria-live="polite">Showing 30 of 30 verified records.</p>
+    <p id="filter-status" class="filter-status" aria-live="polite">Showing 36 of 36 verified records.</p>
 
     <div tabindex="0" role="region" aria-labelledby="truth-table-caption" class="table-wrapper">
       <table>
@@ -487,6 +487,60 @@
   <td>Unset Copilot code review billing defaulted to the licensed member&#x27;s personal entitlement</td>
   <td>Announced Nov 25, 2026: starting Dec 30, 2026, unset Copilot code review billing defaults to the organization (requiring AI Credits paid usage) unless Member is explicitly selected.</td>
   <td><a href="https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="hugging face transformers" data-status="active" data-category="breaking_change" data-search="hugging face transformers breaking_change accessing rotary submodules under legacy names (rotary_pos_emb, rope_embeddings, pos_emb, etc.), importing *rotarypositionalembedding/*ropepositionembedding classes, passing device=none to rotary init/compute functions, or using pre-refactor indexer apis v5.26.0 standardizes rotary submodule attributes to rotary_emb (e.g., visual.rotary_pos_emb -&gt; visual.rotary_emb; no checkpoint weight change), renames 5 rotary classes to *rotaryembedding, removes unused device args from rotary init/compute_*_rope_parameters, and refactors sparse indexer modules (adding qwen4, molmo3, and einops-free mamba-ssm v6 / flash-attn4 v2 kernels).">
+  <th scope="row">Hugging Face Transformers</th>
+  <td>2026-12-04</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">breaking change</span><br><span class="impact impact-high">high impact</span></td>
+  <td>Accessing rotary submodules under legacy names (rotary_pos_emb, rope_embeddings, pos_emb, etc.), importing *RotaryPositionalEmbedding/*RopePositionEmbedding classes, passing device=None to rotary init/compute functions, or using pre-refactor Indexer APIs</td>
+  <td>v5.26.0 standardizes rotary submodule attributes to rotary_emb (e.g., visual.rotary_pos_emb -&gt; visual.rotary_emb; no checkpoint weight change), renames 5 rotary classes to *RotaryEmbedding, removes unused device args from rotary init/compute_*_rope_parameters, and refactors sparse Indexer modules (adding Qwen4, Molmo3, and einops-free mamba-ssm v6 / flash-attn4 v2 kernels).</td>
+  <td><a href="https://github.com/huggingface/transformers/releases/tag/v5.26.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="openai codex cli" data-status="active" data-category="new_feature" data-search="openai codex cli new_feature separate local/cloud task views and unverified remote plugin archives without symlink/junction sandbox enforcement rust-v0.174.0 adds codex --cloud / resume --cloud, agent command center (features.tui_workspace), guided vertex ai/custom gateway sign-in, signed plugin digest/signature verification, and symlink/junction filesystem restriction enforcement on windows and linux sandboxes.">
+  <th scope="row">OpenAI Codex CLI</th>
+  <td>2026-12-04</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">new feature</span><br><span class="impact impact-medium">medium impact</span></td>
+  <td>Separate local/cloud task views and unverified remote plugin archives without symlink/junction sandbox enforcement</td>
+  <td>rust-v0.174.0 adds codex --cloud / resume --cloud, Agent Command Center (features.tui_workspace), guided Vertex AI/custom gateway sign-in, signed plugin digest/signature verification, and symlink/junction filesystem restriction enforcement on Windows and Linux sandboxes.</td>
+  <td><a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="openai agents sdk" data-status="active" data-category="breaking_change" data-search="openai agents sdk breaking_change calling codex runner / realtimerunner, setting agent.name, and expecting custom agent(instructions=...) to append to the codex base prompt (as in v1.0.0-alpha.3) v1.0.0-alpha.4 replaces codex runner with agent.run() and realtimerunner with agent.start(), deprecates agent.name, and changes agent(instructions=...) to replace the codex base prompt (pass instructions_mode=&quot;codex&quot; to append).">
+  <th scope="row">OpenAI Agents SDK</th>
+  <td>2026-12-04</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">breaking change</span><br><span class="impact impact-high">high impact</span></td>
+  <td>Calling Codex Runner / RealtimeRunner, setting Agent.name, and expecting custom Agent(instructions=...) to append to the Codex base prompt (as in v1.0.0-alpha.3)</td>
+  <td>v1.0.0-alpha.4 replaces Codex Runner with agent.run() and RealtimeRunner with agent.start(), deprecates Agent.name, and changes Agent(instructions=...) to replace the Codex base prompt (pass instructions_mode=&quot;codex&quot; to append).</td>
+  <td><a href="https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="vercel ai sdk" data-status="active" data-category="new_feature" data-search="vercel ai sdk new_feature building custom harness integrations, manual loop steering/batch polling, and loading all tool schemas upfront ai@7.1.0 adds harnessagent adapters (cline, cursor, fx, github copilot, grok build), @ai-sdk/code-mode quickjs execution, on-demand toolsearch() (deferloading: true), experimental_createsteering(), experimental_startbatch, websocketchattransport, streamretries, and workflowagent.generate().">
+  <th scope="row">Vercel AI SDK</th>
+  <td>2026-12-03</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">new feature</span><br><span class="impact impact-medium">medium impact</span></td>
+  <td>Building custom harness integrations, manual loop steering/batch polling, and loading all tool schemas upfront</td>
+  <td>ai@7.1.0 adds HarnessAgent adapters (Cline, Cursor, fx, GitHub Copilot, Grok Build), @ai-sdk/code-mode QuickJS execution, on-demand toolSearch() (deferLoading: true), experimental_createSteering(), experimental_startBatch, WebSocketChatTransport, streamRetries, and WorkflowAgent.generate().</td>
+  <td><a href="https://github.com/vercel/ai/releases/tag/ai%407.1.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="claude code cli" data-status="active" data-category="breaking_change" data-search="claude code cli breaking_change passing claude plugin validate --strict with files in bin/, waiting 60s+ on silent webfetch calls, expecting managed hooks/mcp servers to inherit enterprise admin console anthropic_base_url, or keeping indefinite computer-use approvals v2.1.335-v2.1.336 fail claude plugin validate --strict on bin/ files, cut webfetch silence timeout to 30s (override via claude_code_webfetch_silence_ms), stop passing org anthropic_base_url to managed hooks/mcp/credential helpers, expire computer-use approvals after 2h idle / 24h max, and require runners using --git-ssh-rewrite ssh.bitbucket.org to update for bitbucket.org normalization.">
+  <th scope="row">Claude Code CLI</th>
+  <td>2026-12-03</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">breaking change</span><br><span class="impact impact-medium">medium impact</span></td>
+  <td>Passing claude plugin validate --strict with files in bin/, waiting 60s+ on silent WebFetch calls, expecting managed hooks/MCP servers to inherit Enterprise Admin Console ANTHROPIC_BASE_URL, or keeping indefinite computer-use approvals</td>
+  <td>v2.1.335-v2.1.336 fail claude plugin validate --strict on bin/ files, cut WebFetch silence timeout to 30s (override via CLAUDE_CODE_WEBFETCH_SILENCE_MS), stop passing org ANTHROPIC_BASE_URL to managed hooks/MCP/credential helpers, expire computer-use approvals after 2h idle / 24h max, and require runners using --git-ssh-rewrite ssh.bitbucket.org to update for bitbucket.org normalization.</td>
+  <td><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.336" target="_blank" rel="noopener noreferrer">Official source</a></td>
+</tr>
+<tr data-tool="anthropic python sdk" data-status="active" data-category="breaking_change" data-search="anthropic python sdk breaking_change catching httpx2 exceptions on dropped streams/jsonl batch reads, assuming apirequest.headers omits client credentials, allowing http://localhost.* token urls, or dropping field(description=...) beside $ref v2.17.0 raises anthropic.apiconnectionerror / apitimeouterror on mid-stream/jsonl drops, exposes client default_headers and credentials in apirequest.headers, restricts http:// token urls to exact localhost/127.0.0.1/::1 hosts (credentialserror otherwise), and keeps $ref field descriptions in transform_schema() (invalidating prompt caches and rejecting conflicting allof descriptions).">
+  <th scope="row">Anthropic Python SDK</th>
+  <td>2026-12-03</td>
+  <td><span class="badge badge-active">active</span></td>
+  <td><span class="cat-pill">breaking change</span><br><span class="impact impact-high">high impact</span></td>
+  <td>Catching httpx2 exceptions on dropped streams/JSONL batch reads, assuming APIRequest.headers omits client credentials, allowing http://localhost.* token URLs, or dropping Field(description=...) beside $ref</td>
+  <td>v2.17.0 raises anthropic.APIConnectionError / APITimeoutError on mid-stream/JSONL drops, exposes client default_headers and credentials in APIRequest.headers, restricts http:// token URLs to exact localhost/127.0.0.1/::1 hosts (CredentialsError otherwise), and keeps $ref Field descriptions in transform_schema() (invalidating prompt caches and rejecting conflicting allOf descriptions).</td>
+  <td><a href="https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.17.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
 </tr>
 <tr data-tool="pydanticai" data-status="active" data-category="breaking_change" data-search="pydanticai breaking_change running realtime sessions inside durable workflows, catching usererror on unsupported model profiles without fallback, calling get_output()/stream_output() after cancel(), or relying on codemode max_duration_seconds under non-temporal durable engines v2.78.0 raises usererror for realtime sessions in durable workflow code, adds modelfeatureunsupportederror (so fallbackmodel falls back and raises fallbackexceptiongroup), raises usererror on get_output()/stream_output() after cancel(), disables codemode max_duration_seconds across all durable engines, marks output tool parts with tool_kind=&#x27;output&#x27;, and raises mistralprovider timeout from 300s to 600s.">
   <th scope="row">PydanticAI</th>
@@ -515,13 +569,13 @@
   <td>rust-v0.173.0 shares MCP connections by default, lets synchronous command and MCP PreToolUse hooks set onFailure=&quot;block&quot; to halt execution, and allows admins to block daemon updates via features.daemon_updates = false.</td>
   <td><a href="https://github.com/openai/codex/releases/tag/rust-v0.173.0" target="_blank" rel="noopener noreferrer">Official source</a></td>
 </tr>
-<tr data-tool="openai agents sdk" data-status="active" data-category="breaking_change" data-search="openai agents sdk breaking_change importing from the agents alias or using a root provider switch in v1.0.0-alpha.2, and reading result.final_output on root agent/runner v1.0.0-alpha.3 removes the agents alias and root provider switch: openai_agents.agent/runner always uses the codex harness and result.output_text; move existing python loops to openai_agents.classic and realtime to openai_agents.realtime.">
+<tr data-tool="openai agents sdk" data-status="deprecated" data-category="breaking_change" data-search="openai agents sdk breaking_change importing from the agents alias or using a root provider switch in v1.0.0-alpha.2, and reading result.final_output on root agent/runner v1.0.0-alpha.3 removes the agents alias and root provider switch: openai_agents.agent/runner always uses the codex harness and result.output_text; move existing python loops to openai_agents.classic and realtime to openai_agents.realtime.">
   <th scope="row">OpenAI Agents SDK</th>
   <td>2026-12-02</td>
-  <td><span class="badge badge-active">active</span></td>
+  <td><span class="badge badge-deprecated">deprecated</span></td>
   <td><span class="cat-pill">breaking change</span><br><span class="impact impact-high">high impact</span></td>
   <td>Importing from the agents alias or using a root provider switch in v1.0.0-alpha.2, and reading result.final_output on root Agent/Runner</td>
-  <td>v1.0.0-alpha.3 removes the agents alias and root provider switch: openai_agents.Agent/Runner always uses the Codex harness and result.output_text; move existing Python loops to openai_agents.classic and Realtime to openai_agents.realtime.</td>
+  <td>v1.0.0-alpha.3 removes the agents alias and root provider switch: openai_agents.Agent/Runner always uses the Codex harness and result.output_text; move existing Python loops to openai_agents.classic and Realtime to openai_agents.realtime.<div class="replaced"><strong>Replaced by:</strong> openai-agents-2026-12-04-v1a4-agent-run-instructions</div></td>
   <td><a href="https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3" target="_blank" rel="noopener noreferrer">Official source</a></td>
 </tr>
 <tr data-tool="github copilot" data-status="active" data-category="breaking_change" data-search="github copilot breaking_change parsing detailed, ai usage, or premium request usage report exports by fixed column positions after username and expecting one combined empty-username row for deleted accounts usage reports with a username column now insert a user_id column next to it, shifting every subsequent column one position right (read by header name) and separating deleted accounts into individual rows.">
@@ -755,7 +809,7 @@
   </main>
 
   <footer class="container">
-    Last built: 2026-12-02 18:48 UTC &middot; Maintained with strict primary-source provenance by <code>mhdoremon/ai-truth-timeline</code>.
+    Last built: 2026-12-04 15:48 UTC &middot; Maintained with strict primary-source provenance by <code>mhdoremon/ai-truth-timeline</code>.
   </footer>
 
   <script>

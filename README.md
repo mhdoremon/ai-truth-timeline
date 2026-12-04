@@ -10,20 +10,20 @@ AI web search frequently blends outdated 2024–2025 tutorials with current docs
 - **Active vs Deprecated Snapshot:** `docs/api/active_truth.json`
 - **AI Crawler Index:** `docs/llms.txt`
 
-## Latest Verified Changes (30 total records across 14 indexed tools)
+## Latest Verified Changes (36 total records across 14 indexed tools)
 
 | Valid From | Tool | Status | Current Verified Truth | Source |
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-30 | **GitHub Copilot** | `active` | Announced Nov 25, 2026: starting Dec 30, 2026, unset Copilot code review billing defaults to the organization  | [Proof](https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization) |
+| 2026-12-04 | **Hugging Face Transformers** | `active` | v5.26.0 standardizes rotary submodule attributes to rotary_emb (e.g., visual.rotary_pos_emb -> visual.rotary_e | [Proof](https://github.com/huggingface/transformers/releases/tag/v5.26.0) |
+| 2026-12-04 | **OpenAI Codex CLI** | `active` | rust-v0.174.0 adds codex --cloud / resume --cloud, Agent Command Center (features.tui_workspace), guided Verte | [Proof](https://github.com/openai/codex/releases/tag/rust-v0.174.0) |
+| 2026-12-04 | **OpenAI Agents SDK** | `active` | v1.0.0-alpha.4 replaces Codex Runner with agent.run() and RealtimeRunner with agent.start(), deprecates Agent. | [Proof](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4) |
+| 2026-12-03 | **Vercel AI SDK** | `active` | ai@7.1.0 adds HarnessAgent adapters (Cline, Cursor, fx, GitHub Copilot, Grok Build), @ai-sdk/code-mode QuickJS | [Proof](https://github.com/vercel/ai/releases/tag/ai%407.1.0) |
+| 2026-12-03 | **Claude Code CLI** | `active` | v2.1.335-v2.1.336 fail claude plugin validate --strict on bin/ files, cut WebFetch silence timeout to 30s (ove | [Proof](https://github.com/anthropics/claude-code/releases/tag/v2.1.336) |
+| 2026-12-03 | **Anthropic Python SDK** | `active` | v2.17.0 raises anthropic.APIConnectionError / APITimeoutError on mid-stream/JSONL drops, exposes client defaul | [Proof](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.17.0) |
 | 2026-12-02 | **PydanticAI** | `active` | v2.78.0 raises UserError for realtime sessions in durable workflow code, adds ModelFeatureUnsupportedError (so | [Proof](https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0) |
 | 2026-12-02 | **PydanticAI** | `deprecated` | v2.78.0 deprecates CurrentTime in favor of AnnounceCurrentTime (HarnessDeprecationWarning; isinstance(Announce | [Proof](https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0) |
 | 2026-12-02 | **OpenAI Codex CLI** | `active` | rust-v0.173.0 shares MCP connections by default, lets synchronous command and MCP PreToolUse hooks set onFailu | [Proof](https://github.com/openai/codex/releases/tag/rust-v0.173.0) |
-| 2026-12-02 | **OpenAI Agents SDK** | `active` | v1.0.0-alpha.3 removes the agents alias and root provider switch: openai_agents.Agent/Runner always uses the C | [Proof](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3) |
-| 2026-12-02 | **GitHub Copilot** | `active` | Usage reports with a username column now insert a user_id column next to it, shifting every subsequent column  | [Proof](https://github.blog/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/) |
-| 2026-12-02 | **Gemini CLI** | `active` | v0.72.0 enforces bearer token auth (GEMINI_IPC_SECRET or CODER_AGENT_AUTH_TOKEN; 500 if unset, 401 if missing/ | [Proof](https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0) |
-| 2026-12-01 | **Vercel AI SDK** | `deprecated` | ai@7.0.187 promotes streamSpeechTranslation, streamTranscription, and speechTranslation() to stable; experimen | [Proof](https://github.com/vercel/ai/releases/tag/ai%407.0.187) |
-| 2026-12-01 | **Hugging Face Transformers** | `deprecated` | v5.25.0 deprecates TP on MoE (#50897) and non-keyword sub-processor loading (adding ProcessorMixin.from_dict,  | [Proof](https://github.com/huggingface/transformers/releases/tag/v5.25.0) |
-| 2026-12-01 | **Hugging Face Transformers** | `active` | v5.25.0 makes kernels a base dependency with use_kernels=True by default in from_pretrained() (flash_attention | [Proof](https://github.com/huggingface/transformers/releases/tag/v5.25.0) |
 
 ## Verification & Anti-Noise Rules
 1. **Official Primary Sources Only:** GitHub Releases, official SDK changelogs, and vendor release notes only.
