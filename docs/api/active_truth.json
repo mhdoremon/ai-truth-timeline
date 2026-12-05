@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T15:48:44.462261+00:00",
-  "total_records": 36,
+  "generated_at": "2026-12-05T03:55:17.888384+00:00",
+  "total_records": 41,
   "tools_count": 14,
   "tools": [
     {
@@ -17,6 +17,18 @@
           "new_way": "Announced Nov 25, 2026: starting Dec 30, 2026, unset Copilot code review billing defaults to the organization (requiring AI Credits paid usage) unless Member is explicitly selected.",
           "impact": "high",
           "source_url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization"
+        },
+        {
+          "id": "github-copilot-2026-12-03-server-to-server-auth-ga",
+          "tool": "GitHub Copilot",
+          "category": "new_feature",
+          "status": "active",
+          "valid_from": "2026-12-03",
+          "replaced_by": null,
+          "old_way": "Copilot SDK services relying on signed-in user credentials or public preview for server-to-server requests",
+          "new_way": "Server-to-server authentication for the Copilot SDK is now GA: services and agents can authenticate via short-lived GitHub App installation tokens with usage attributed and billed to the organization under org model policies and budgets.",
+          "impact": "medium",
+          "source_url": "https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
         },
         {
           "id": "github-copilot-2026-12-02-usage-report-userid-column",
@@ -60,6 +72,50 @@
       "latest_date": "2026-12-30"
     },
     {
+      "tool": "OpenAI Python SDK",
+      "active": [
+        {
+          "id": "openai-python-2026-12-05-external-storage-region-breaking",
+          "tool": "OpenAI Python SDK",
+          "category": "breaking_change",
+          "status": "active",
+          "valid_from": "2026-12-05",
+          "replaced_by": null,
+          "old_way": "Reading provider.region directly on external storage provider responses",
+          "new_way": "v3.64.0 adds custom HTTPS endpoints for external storage (plus beta agent memory/history); reading provider.region on a custom endpoint raises AttributeError and type checkers flag direct access\u2014check provider.type != \"custom_endpoint\" first.",
+          "impact": "medium",
+          "source_url": "https://github.com/openai/openai-python/releases/tag/v3.64.0"
+        },
+        {
+          "id": "openai-python-2026-11-26-compaction",
+          "tool": "OpenAI Python SDK",
+          "category": "new_feature",
+          "status": "active",
+          "valid_from": "2026-11-26",
+          "replaced_by": null,
+          "old_way": "Manual client-side session truncation and external budget alerts only",
+          "new_way": "v3.60.0 adds spend alerts, response compaction fields, and session vault updates in the official API surface.",
+          "impact": "medium",
+          "source_url": "https://github.com/openai/openai-python/releases/tag/v3.60.0"
+        }
+      ],
+      "deprecated_or_removed": [
+        {
+          "id": "openai-python-2026-11-30-evals-prompts-deprecated",
+          "tool": "OpenAI Python SDK",
+          "category": "deprecation",
+          "status": "deprecated",
+          "valid_from": "2026-11-30",
+          "replaced_by": "Migrate Evals to Promptfoo and saved prompt references to prompts in application code",
+          "old_way": "Calling client.evals.* or passing saved prompt references (ResponsePromptParam) in Responses/Realtime APIs",
+          "new_way": "v3.61.0 marks Evals methods @deprecated (emitting DeprecationWarning; fails strict warning filters) and deprecates saved prompt references ahead of scheduled Nov 30, 2026 shutdown; migrate Evals to Promptfoo and prompts into application code.",
+          "impact": "high",
+          "source_url": "https://github.com/openai/openai-python/releases/tag/v3.61.0"
+        }
+      ],
+      "latest_date": "2026-12-05"
+    },
+    {
       "tool": "Hugging Face Transformers",
       "active": [
         {
@@ -99,6 +155,98 @@
           "new_way": "v5.25.0 deprecates TP on MoE (#50897) and non-keyword sub-processor loading (adding ProcessorMixin.from_dict, #50428), and removes legacy megablocksmoe and FalconMamba mamba_inner_fn kernels.",
           "impact": "medium",
           "source_url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0"
+        }
+      ],
+      "latest_date": "2026-12-04"
+    },
+    {
+      "tool": "PydanticAI",
+      "active": [
+        {
+          "id": "pydantic-ai-2026-12-04-v279-pax-auto-and-plugin-cleanup",
+          "tool": "PydanticAI",
+          "category": "breaking_change",
+          "status": "active",
+          "valid_from": "2026-12-04",
+          "replaced_by": null,
+          "old_way": "Relying on Pax's unrestricted 'full' permission default, SessionStart.settings, pre-V1 plugin aliases (on_task_event, on_update_progress, TaskEvent, UpdateProgress, SignInRequired), and .clai/ / CLAI_* paths",
+          "new_way": "v2.79.0 switches Pax default run.permissions from 'full' to 'auto' (holding risky commands in interactive runs, denying them in headless pax -p, and blocking delegation / /computer-use unless /permissions full is set), removes SessionStart.settings and pre-V1 plugin aliases, and migrates .clai/, CLAI_*, and pydantic_clai2_plugins to .pax/, PAX_*, and pax_plugins.",
+          "impact": "high",
+          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0"
+        },
+        {
+          "id": "pydantic-ai-2026-12-04-v279-harness-kwonly-restrictions",
+          "tool": "PydanticAI",
+          "category": "breaking_change",
+          "status": "active",
+          "valid_from": "2026-12-04",
+          "replaced_by": null,
+          "old_way": "Passing non-subject positional arguments to Pydantic AI Harness capabilities, or omitting capability restrictions alongside native/local WebFetch, WebSearch, XSearch, and MCP tools",
+          "new_way": "v2.79.0 makes Harness capability constructors keyword-only after their subject (emitting HarnessDeprecationWarning now; TypeError in 1.0), raises UserError when WebFetch/WebSearch/XSearch/MCP native or local tools omit capability restrictions, and refuses Peers/IPythonCodeMode in deprecated TemporalAgent/DBOSAgent/PrefectAgent.",
+          "impact": "high",
+          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0"
+        },
+        {
+          "id": "pydantic-ai-2026-12-02-v278-durable-fallback-breaking",
+          "tool": "PydanticAI",
+          "category": "breaking_change",
+          "status": "active",
+          "valid_from": "2026-12-02",
+          "replaced_by": null,
+          "old_way": "Running realtime sessions inside durable workflows, catching UserError on unsupported model profiles without fallback, calling get_output()/stream_output() after cancel(), or relying on CodeMode max_duration_seconds under non-Temporal durable engines",
+          "new_way": "v2.78.0 raises UserError for realtime sessions in durable workflow code, adds ModelFeatureUnsupportedError (so FallbackModel falls back and raises FallbackExceptionGroup), raises UserError on get_output()/stream_output() after cancel(), disables CodeMode max_duration_seconds across all durable engines, marks output tool parts with tool_kind='output', and raises MistralProvider timeout from 300s to 600s.",
+          "impact": "high",
+          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0"
+        },
+        {
+          "id": "pydantic-ai-2026-11-27-sqlite-session-store",
+          "tool": "PydanticAI",
+          "category": "new_feature",
+          "status": "active",
+          "valid_from": "2026-11-27",
+          "replaced_by": null,
+          "old_way": "Using legacy SqliteConversationStore / ConversationConflict symbols",
+          "new_way": "Use SqliteSessionStore, SessionConflict, and new compact_history() / CompactionStartEvent hooks introduced in v2.77.0.",
+          "impact": "medium",
+          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0"
+        }
+      ],
+      "deprecated_or_removed": [
+        {
+          "id": "pydantic-ai-2026-12-02-v278-deprecations",
+          "tool": "PydanticAI",
+          "category": "deprecation",
+          "status": "deprecated",
+          "valid_from": "2026-12-02",
+          "replaced_by": "AnnounceCurrentTime, PromptedOutput(template=...), and pax herdr source/rows config",
+          "old_way": "Using CurrentTime (pydantic_ai_harness.current_time), MistralModel(json_mode_schema_prompt=...) / SIMPLE_JSON_TYPE_MAPPING / VALID_JSON_TYPE_MAPPING, or herdr clai2 / rows_by_agent.clai2 config",
+          "new_way": "v2.78.0 deprecates CurrentTime in favor of AnnounceCurrentTime (HarnessDeprecationWarning; isinstance(AnnounceCurrentTime(), CurrentTime) is False), deprecates MistralModel JSON prompt mappings (PydanticAIDeprecationWarning), and reports Pax to herdr as pax instead of clai2 (rows_by_agent.clai2 causes config rejection).",
+          "impact": "medium",
+          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0"
+        },
+        {
+          "id": "pydantic-ai-2026-11-27-session-store",
+          "tool": "PydanticAI",
+          "category": "deprecation",
+          "status": "deprecated",
+          "valid_from": "2026-11-27",
+          "replaced_by": "pydantic-ai-2026-11-27-sqlite-session-store",
+          "old_way": "Importing SqliteConversationStore and ConversationConflict from pydantic_ai_harness.step_persistence.conversations",
+          "new_way": "Renamed to SqliteSessionStore and SessionConflict in v2.77.0 (old names still import with HarnessDeprecationWarning).",
+          "impact": "medium",
+          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0"
+        },
+        {
+          "id": "pydantic-ai-2026-11-26-gemini25-warn",
+          "tool": "PydanticAI",
+          "category": "deprecation",
+          "status": "deprecated",
+          "valid_from": "2026-11-26",
+          "replaced_by": "Move to current Gemini 3+ replacements or filter DeprecatedModelWarning",
+          "old_way": "Using gemini-2.5-pro or gemini-2.5-flash silently in GoogleModel/GoogleInteractionsModel",
+          "new_way": "v2.76.0+ emits DeprecatedModelWarning (UserWarning) on requests to gemini-2.5-pro and gemini-2.5-flash (fails strict filterwarnings=error test suites unless upgraded or suppressed).",
+          "impact": "high",
+          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.76.0"
         }
       ],
       "latest_date": "2026-12-04"
@@ -191,40 +339,20 @@
       "latest_date": "2026-12-04"
     },
     {
-      "tool": "Vercel AI SDK",
-      "active": [
-        {
-          "id": "vercel-ai-sdk-2026-12-03-v710-harnesses-codemode",
-          "tool": "Vercel AI SDK",
-          "category": "new_feature",
-          "status": "active",
-          "valid_from": "2026-12-03",
-          "replaced_by": null,
-          "old_way": "Building custom harness integrations, manual loop steering/batch polling, and loading all tool schemas upfront",
-          "new_way": "ai@7.1.0 adds HarnessAgent adapters (Cline, Cursor, fx, GitHub Copilot, Grok Build), @ai-sdk/code-mode QuickJS execution, on-demand toolSearch() (deferLoading: true), experimental_createSteering(), experimental_startBatch, WebSocketChatTransport, streamRetries, and WorkflowAgent.generate().",
-          "impact": "medium",
-          "source_url": "https://github.com/vercel/ai/releases/tag/ai%407.1.0"
-        }
-      ],
-      "deprecated_or_removed": [
-        {
-          "id": "vercel-ai-sdk-2026-12-01-speech-translation-transcription-stable",
-          "tool": "Vercel AI SDK",
-          "category": "deprecation",
-          "status": "deprecated",
-          "valid_from": "2026-12-01",
-          "replaced_by": "streamSpeechTranslation, streamTranscription, and speechTranslation() in ai@7.0.187",
-          "old_way": "Calling experimental_streamTranslate, experimental_streamTranscribe, or provider translation() shortcut",
-          "new_way": "ai@7.0.187 promotes streamSpeechTranslation, streamTranscription, and speechTranslation() to stable; experimental_streamTranslate, experimental_streamTranscribe, and translation() remain only as deprecated aliases.",
-          "impact": "medium",
-          "source_url": "https://github.com/vercel/ai/releases/tag/ai%407.0.187"
-        }
-      ],
-      "latest_date": "2026-12-03"
-    },
-    {
       "tool": "Claude Code CLI",
       "active": [
+        {
+          "id": "claude-code-2026-12-04-headless-auto-unchecked-error",
+          "tool": "Claude Code CLI",
+          "category": "breaking_change",
+          "status": "active",
+          "valid_from": "2026-12-04",
+          "replaced_by": null,
+          "old_way": "Headless claude -p and SDK runs continuing without failing with exit 1 when auto mode could not check an action",
+          "new_way": "v2.1.337 ends claude -p and SDK runs with is_error: true and exit code 1 when auto mode cannot check an action (set CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1 to opt out) and blocks \u2190 / /background when shell CLAUDE_CODE_OAUTH_TOKEN differs from saved login org.",
+          "impact": "high",
+          "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+        },
         {
           "id": "claude-code-2026-12-03-plugin-strict-webfetch-limits",
           "tool": "Claude Code CLI",
@@ -263,6 +391,38 @@
         }
       ],
       "deprecated_or_removed": [],
+      "latest_date": "2026-12-04"
+    },
+    {
+      "tool": "Vercel AI SDK",
+      "active": [
+        {
+          "id": "vercel-ai-sdk-2026-12-03-v710-harnesses-codemode",
+          "tool": "Vercel AI SDK",
+          "category": "new_feature",
+          "status": "active",
+          "valid_from": "2026-12-03",
+          "replaced_by": null,
+          "old_way": "Building custom harness integrations, manual loop steering/batch polling, and loading all tool schemas upfront",
+          "new_way": "ai@7.1.0 adds HarnessAgent adapters (Cline, Cursor, fx, GitHub Copilot, Grok Build), @ai-sdk/code-mode QuickJS execution, on-demand toolSearch() (deferLoading: true), experimental_createSteering(), experimental_startBatch, WebSocketChatTransport, streamRetries, and WorkflowAgent.generate().",
+          "impact": "medium",
+          "source_url": "https://github.com/vercel/ai/releases/tag/ai%407.1.0"
+        }
+      ],
+      "deprecated_or_removed": [
+        {
+          "id": "vercel-ai-sdk-2026-12-01-speech-translation-transcription-stable",
+          "tool": "Vercel AI SDK",
+          "category": "deprecation",
+          "status": "deprecated",
+          "valid_from": "2026-12-01",
+          "replaced_by": "streamSpeechTranslation, streamTranscription, and speechTranslation() in ai@7.0.187",
+          "old_way": "Calling experimental_streamTranslate, experimental_streamTranscribe, or provider translation() shortcut",
+          "new_way": "ai@7.0.187 promotes streamSpeechTranslation, streamTranscription, and speechTranslation() to stable; experimental_streamTranslate, experimental_streamTranscribe, and translation() remain only as deprecated aliases.",
+          "impact": "medium",
+          "source_url": "https://github.com/vercel/ai/releases/tag/ai%407.0.187"
+        }
+      ],
       "latest_date": "2026-12-03"
     },
     {
@@ -346,74 +506,6 @@
       "latest_date": "2026-12-03"
     },
     {
-      "tool": "PydanticAI",
-      "active": [
-        {
-          "id": "pydantic-ai-2026-12-02-v278-durable-fallback-breaking",
-          "tool": "PydanticAI",
-          "category": "breaking_change",
-          "status": "active",
-          "valid_from": "2026-12-02",
-          "replaced_by": null,
-          "old_way": "Running realtime sessions inside durable workflows, catching UserError on unsupported model profiles without fallback, calling get_output()/stream_output() after cancel(), or relying on CodeMode max_duration_seconds under non-Temporal durable engines",
-          "new_way": "v2.78.0 raises UserError for realtime sessions in durable workflow code, adds ModelFeatureUnsupportedError (so FallbackModel falls back and raises FallbackExceptionGroup), raises UserError on get_output()/stream_output() after cancel(), disables CodeMode max_duration_seconds across all durable engines, marks output tool parts with tool_kind='output', and raises MistralProvider timeout from 300s to 600s.",
-          "impact": "high",
-          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0"
-        },
-        {
-          "id": "pydantic-ai-2026-11-27-sqlite-session-store",
-          "tool": "PydanticAI",
-          "category": "new_feature",
-          "status": "active",
-          "valid_from": "2026-11-27",
-          "replaced_by": null,
-          "old_way": "Using legacy SqliteConversationStore / ConversationConflict symbols",
-          "new_way": "Use SqliteSessionStore, SessionConflict, and new compact_history() / CompactionStartEvent hooks introduced in v2.77.0.",
-          "impact": "medium",
-          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0"
-        }
-      ],
-      "deprecated_or_removed": [
-        {
-          "id": "pydantic-ai-2026-12-02-v278-deprecations",
-          "tool": "PydanticAI",
-          "category": "deprecation",
-          "status": "deprecated",
-          "valid_from": "2026-12-02",
-          "replaced_by": "AnnounceCurrentTime, PromptedOutput(template=...), and pax herdr source/rows config",
-          "old_way": "Using CurrentTime (pydantic_ai_harness.current_time), MistralModel(json_mode_schema_prompt=...) / SIMPLE_JSON_TYPE_MAPPING / VALID_JSON_TYPE_MAPPING, or herdr clai2 / rows_by_agent.clai2 config",
-          "new_way": "v2.78.0 deprecates CurrentTime in favor of AnnounceCurrentTime (HarnessDeprecationWarning; isinstance(AnnounceCurrentTime(), CurrentTime) is False), deprecates MistralModel JSON prompt mappings (PydanticAIDeprecationWarning), and reports Pax to herdr as pax instead of clai2 (rows_by_agent.clai2 causes config rejection).",
-          "impact": "medium",
-          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0"
-        },
-        {
-          "id": "pydantic-ai-2026-11-27-session-store",
-          "tool": "PydanticAI",
-          "category": "deprecation",
-          "status": "deprecated",
-          "valid_from": "2026-11-27",
-          "replaced_by": "pydantic-ai-2026-11-27-sqlite-session-store",
-          "old_way": "Importing SqliteConversationStore and ConversationConflict from pydantic_ai_harness.step_persistence.conversations",
-          "new_way": "Renamed to SqliteSessionStore and SessionConflict in v2.77.0 (old names still import with HarnessDeprecationWarning).",
-          "impact": "medium",
-          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0"
-        },
-        {
-          "id": "pydantic-ai-2026-11-26-gemini25-warn",
-          "tool": "PydanticAI",
-          "category": "deprecation",
-          "status": "deprecated",
-          "valid_from": "2026-11-26",
-          "replaced_by": "Move to current Gemini 3+ replacements or filter DeprecatedModelWarning",
-          "old_way": "Using gemini-2.5-pro or gemini-2.5-flash silently in GoogleModel/GoogleInteractionsModel",
-          "new_way": "v2.76.0+ emits DeprecatedModelWarning (UserWarning) on requests to gemini-2.5-pro and gemini-2.5-flash (fails strict filterwarnings=error test suites unless upgraded or suppressed).",
-          "impact": "high",
-          "source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.76.0"
-        }
-      ],
-      "latest_date": "2026-12-02"
-    },
-    {
       "tool": "Gemini CLI",
       "active": [
         {
@@ -431,38 +523,6 @@
       ],
       "deprecated_or_removed": [],
       "latest_date": "2026-12-02"
-    },
-    {
-      "tool": "OpenAI Python SDK",
-      "active": [
-        {
-          "id": "openai-python-2026-11-26-compaction",
-          "tool": "OpenAI Python SDK",
-          "category": "new_feature",
-          "status": "active",
-          "valid_from": "2026-11-26",
-          "replaced_by": null,
-          "old_way": "Manual client-side session truncation and external budget alerts only",
-          "new_way": "v3.60.0 adds spend alerts, response compaction fields, and session vault updates in the official API surface.",
-          "impact": "medium",
-          "source_url": "https://github.com/openai/openai-python/releases/tag/v3.60.0"
-        }
-      ],
-      "deprecated_or_removed": [
-        {
-          "id": "openai-python-2026-11-30-evals-prompts-deprecated",
-          "tool": "OpenAI Python SDK",
-          "category": "deprecation",
-          "status": "deprecated",
-          "valid_from": "2026-11-30",
-          "replaced_by": "Migrate Evals to Promptfoo and saved prompt references to prompts in application code",
-          "old_way": "Calling client.evals.* or passing saved prompt references (ResponsePromptParam) in Responses/Realtime APIs",
-          "new_way": "v3.61.0 marks Evals methods @deprecated (emitting DeprecationWarning; fails strict warning filters) and deprecates saved prompt references ahead of scheduled Nov 30, 2026 shutdown; migrate Evals to Promptfoo and prompts into application code.",
-          "impact": "high",
-          "source_url": "https://github.com/openai/openai-python/releases/tag/v3.61.0"
-        }
-      ],
-      "latest_date": "2026-11-30"
     },
     {
       "tool": "Cursor IDE",

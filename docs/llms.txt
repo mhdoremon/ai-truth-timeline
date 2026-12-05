@@ -10,5 +10,5 @@
 - Every record cites an official GitHub release, vendor changelog, or official documentation URL.
 - Entries carry `valid_from`, `status` (`active` | `deprecated` | `removed`), and `replaced_by` to prevent version drift.
 
-## Currently Indexed Tools (14 tools, 36 verified records)
-GitHub Copilot, Hugging Face Transformers, OpenAI Codex CLI, OpenAI Agents SDK, Vercel AI SDK, Claude Code CLI, Anthropic Python SDK, PydanticAI, Gemini CLI, OpenAI Python SDK, Cursor IDE, Google GenAI Python SDK, vLLM, MCP Python SDK
+## Currently Indexed Tools (14 tools, 41 verified records)
+GitHub Copilot, OpenAI Python SDK, Hugging Face Transformers, PydanticAI, OpenAI Codex CLI, OpenAI Agents SDK, Claude Code CLI, Vercel AI SDK, Anthropic Python SDK, Gemini CLI, Cursor IDE, Google GenAI Python SDK, vLLM, MCP Python SDK
